@@ -1,0 +1,62 @@
+{
+  "animation": {
+    "name": "Bouncing Characters",
+    "type": "stochastic-bounce",
+    "bounceTypes": ["bounce-1", "bounce-2", "bounce-3", "bounce-4", "bounce-5"],
+    "stochasticVariation": 0.5,
+    "clickBounceEnabled": true,
+    "hoverEffects": true,
+    "autoStart": true,
+    "bounceDuration": "2s",
+    "bounceHeight": "-20px"
+  },
+  "background": {
+    "name": "SVG Mountains with Fog",
+    "type": "parallax-mountains",
+    "parallaxIntensity": 0.3,
+    "fogOpacity": 1.0,
+    "mountainLayers": 3,
+    "fogLayers": 2,
+    "colorShiftEnabled": true,
+    "weatherEffects": ["rain", "snow", "mist"],
+    "timeOfDayModes": ["dawn", "day", "sunset", "night"]
+  },
+  "content": {
+    "title": "MOUNTAIN POETRY",
+    "subtitle": "Where Letters Dance with Nature",
+    "theme": "mountain-landscape"
+  },
+  "performance": {
+    "scrollThrottle": 16,
+    "resizeThrottle": 250,
+    "reduceMotionSupport": true,
+    "mobileOptimizations": true,
+    "visibilityOptimization": true
+  },
+  "interactive": {
+    "characterClick": true,
+    "characterHover": true,
+    "rippleEffect": true,
+    "waveEffects": ["left-to-right", "right-to-left", "center-out"],
+    "wordHighlight": true
+  },
+  "accessibility": {
+    "respectReducedMotion": true,
+    "keyboardNavigation": true,
+    "focusIndicators": true,
+    "highContrastSupport": true
+  },
+  "metadata": {
+    "created": "2025-08-02",
+    "version": "1.0.0",
+    "description": "Individual letters hop in subtle stochastic fashion with mountains parallax + translucent fog layers drifting",
+    "tags": ["bouncing-characters", "stochastic-timing", "svg-mountains", "fog-effects", "parallax"],
+    "technologies": ["Individual Letter Animation", "Stochastic Timing", "SVG Landscapes", "Fog Effects"],
+    "browserSupport": {
+      "chrome": "50+",
+      "firefox": "45+",
+      "safari": "10+",
+      "edge": "79+"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation 07: Bouncing Characters with Mountains</title>
+    <link rel="stylesheet" href="animation.css">
+    <link rel="stylesheet" href="background.css">
+</head>
+<body>
+    <div class="background-container">
+        <svg class="mountain-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice">
+            <!-- Mountain layers -->
+            <g class="mountain-layer mountain-back">
+                <path d="M0,600 L200,400 L400,450 L600,300 L800,380 L1000,250 L1200,350 L1200,800 L0,800 Z" fill="#2c3e50"/>
+            </g>
+            <g class="mountain-layer mountain-mid">
+                <path d="M0,650 L150,500 L350,520 L550,400 L750,480 L950,350 L1200,420 L1200,800 L0,800 Z" fill="#34495e"/>
+            </g>
+            <g class="mountain-layer mountain-front">
+                <path d="M0,700 L100,600 L300,620 L500,520 L700,580 L900,480 L1200,520 L1200,800 L0,800 Z" fill="#455a64"/>
+            </g>
+            
+            <!-- Fog layers -->
+            <g class="fog-layer fog-1">
+                <ellipse cx="300" cy="550" rx="200" ry="50" fill="rgba(255,255,255,0.1)"/>
+                <ellipse cx="700" cy="480" rx="250" ry="60" fill="rgba(255,255,255,0.08)"/>
+            </g>
+            <g class="fog-layer fog-2">
+                <ellipse cx="500" cy="600" rx="180" ry="40" fill="rgba(255,255,255,0.12)"/>
+                <ellipse cx="900" cy="520" rx="220" ry="55" fill="rgba(255,255,255,0.09)"/>
+            </g>
+        </svg>
+    </div>
+
+    <main class="content">
+        <div class="text-container">
+            <h1 class="bouncing-text" data-text="MOUNTAIN POETRY">
+                <span class="char">M</span><span class="char">O</span><span class="char">U</span><span class="char">N</span><span class="char">T</span><span class="char">A</span><span class="char">I</span><span class="char">N</span>
+                <span class="space"> </span>
+                <span class="char">P</span><span class="char">O</span><span class="char">E</span><span class="char">T</span><span class="char">R</span><span class="char">Y</span>
+            </h1>
+            <p class="bouncing-subtitle" data-text="Where Letters Dance with Nature">
+                <span class="char">W</span><span class="char">h</span><span class="char">e</span><span class="char">r</span><span class="char">e</span>
+                <span class="space"> </span>
+                <span class="char">L</span><span class="char">e</span><span class="char">t</span><span class="char">t</span><span class="char">e</span><span class="char">r</span><span class="char">s</span>
+                <span class="space"> </span>
+                <span class="char">D</span><span class="char">a</span><span class="char">n</span><span class="char">c</span><span class="char">e</span>
+                <span class="space"> </span>
+                <span class="char">w</span><span class="char">i</span><span class="char">t</span><span class="char">h</span>
+                <span class="space"> </span>
+                <span class="char">N</span><span class="char">a</span><span class="char">t</span><span class="char">u</span><span class="char">r</span><span class="char">e</span>
+            </p>
+        </div>
+    </main>
+
+    <script src="animation.js"></script>
+    <script src="background.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const bouncingAnimation = new BouncingCharactersAnimation();
+            const mountainBackground = new MountainBackground();
+            
+            bouncingAnimation.init();
+            mountainBackground.init();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+/* Animation 07: SVG Mountains with Fog Background */
+
+:root {
+    --parallax-offset: 0px;
+    --fog-opacity: 1;
+}
+
+.background-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #87ceeb 100%);
+}
+
+.mountain-svg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 120%;
+    height: 80%;
+    will-change: transform;
+    transform: translateX(var(--parallax-offset));
+}
+
+/* Mountain Layer Styles */
+.mountain-layer {
+    will-change: transform, opacity;
+}
+
+.mountain-back {
+    opacity: 0.6;
+    animation: mountainFloat1 20s ease-in-out infinite;
+}
+
+.mountain-mid {
+    opacity: 0.8;
+    animation: mountainFloat2 16s ease-in-out infinite;
+}
+
+.mountain-front {
+    opacity: 1;
+    animation: mountainFloat3 12s ease-in-out infinite;
+}
+
+.mountain-back path {
+    fill: #2c3e50;
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+}
+
+.mountain-mid path {
+    fill: #34495e;
+    filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.4));
+}
+
+.mountain-front path {
+    fill: #455a64;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+}
+
+/* Fog Layer Styles */
+.fog-layer {
+    opacity: var(--fog-opacity);
+    will-change: transform, opacity;
+}
+
+.fog-1 {
+    animation: fogDrift1 25s linear infinite;
+    opacity: 0.6;
+}
+
+.fog-2 {
+    animation: fogDrift2 30s linear infinite;
+    opacity: 0.4;
+}
+
+.fog-1 ellipse {
+    fill: rgba(255, 255, 255, 0.15);
+    filter: blur(3px);
+}
+
+.fog-2 ellipse {
+    fill: rgba(255, 255, 255, 0.12);
+    filter: blur(4px);
+}
+
+/* Keyframe Animations */
+@keyframes mountainFloat1 {
+    0%, 100% {
+        transform: translateY(0px) translateX(0px);
+    }
+    25% {
+        transform: translateY(-5px) translateX(2px);
+    }
+    50% {
+        transform: translateY(-8px) translateX(-3px);
+    }
+    75% {
+        transform: translateY(-3px) translateX(1px);
+    }
+}
+
+@keyframes mountainFloat2 {
+    0%, 100% {
+        transform: translateY(0px) translateX(0px);
+    }
+    33% {
+        transform: translateY(-3px) translateX(-2px);
+    }
+    66% {
+        transform: translateY(-6px) translateX(4px);
+    }
+}
+
+@keyframes mountainFloat3 {
+    0%, 100% {
+        transform: translateY(0px) translateX(0px);
+    }
+    50% {
+        transform: translateY(-2px) translateX(-1px);
+    }
+}
+
+@keyframes fogDrift1 {
+    0% {
+        transform: translateX(-100px);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateX(100px);
+        opacity: 0;
+    }
+}
+
+@keyframes fogDrift2 {
+    0% {
+        transform: translateX(50px) translateY(10px);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.4;
+    }
+    85% {
+        opacity: 0.4;
+    }
+    100% {
+        transform: translateX(-150px) translateY(-5px);
+        opacity: 0;
+    }
+}
+
+/* Parallax Effects for Different Layers */
+.mountain-back {
+    transform-origin: center bottom;
+    animation-delay: 0s;
+}
+
+.mountain-mid {
+    transform-origin: center bottom;
+    animation-delay: -5s;
+}
+
+.mountain-front {
+    transform-origin: center bottom;
+    animation-delay: -10s;
+}
+
+/* Dynamic Color Shifts */
+@keyframes colorShift {
+    0%, 100% {
+        filter: hue-rotate(0deg) brightness(1) saturate(1);
+    }
+    25% {
+        filter: hue-rotate(10deg) brightness(1.1) saturate(1.2);
+    }
+    50% {
+        filter: hue-rotate(-5deg) brightness(0.9) saturate(0.8);
+    }
+    75% {
+        filter: hue-rotate(15deg) brightness(1.05) saturate(1.1);
+    }
+}
+
+.mountain-back path {
+    animation: colorShift 45s ease-in-out infinite;
+}
+
+.mountain-mid path {
+    animation: colorShift 35s ease-in-out infinite;
+    animation-delay: -15s;
+}
+
+.mountain-front path {
+    animation: colorShift 25s ease-in-out infinite;
+    animation-delay: -30s;
+}
+
+/* Additional atmospheric effects */
+.mountain-svg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(
+        ellipse at center top,
+        transparent 40%,
+        rgba(30, 60, 114, 0.2) 70%,
+        rgba(30, 60, 114, 0.4) 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .mountain-svg {
+        width: 150%;
+        height: 70%;
+    }
+    
+    .fog-layer {
+        opacity: calc(var(--fog-opacity) * 0.7);
+    }
+    
+    /* Simplify animations on mobile for performance */
+    .mountain-back {
+        animation-duration: 30s;
+    }
+    
+    .mountain-mid {
+        animation-duration: 25s;
+    }
+    
+    .mountain-front {
+        animation-duration: 20s;
+    }
+    
+    .fog-1 {
+        animation-duration: 40s;
+    }
+    
+    .fog-2 {
+        animation-duration: 50s;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    .mountain-layer,
+    .fog-layer,
+    .mountain-back path,
+    .mountain-mid path,
+    .mountain-front path {
+        animation: none;
+    }
+    
+    .mountain-svg {
+        transform: none;
+    }
+    
+    .fog-layer {
+        opacity: 0.3;
+    }
+}
+
+/* High Performance Mode for older devices */
+@media (max-device-width: 768px) and (max-device-height: 1024px) {
+    .mountain-layer {
+        will-change: auto;
+    }
+    
+    .fog-layer ellipse {
+        filter: none;
+    }
+    
+    .mountain-back path,
+    .mountain-mid path,
+    .mountain-front path {
+        filter: none;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .background-container {
+        display: none;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .background-container {
+        background: linear-gradient(135deg, #0f1419 0%, #1a2332 50%, #2d3748 100%);
+    }
+    
+    .mountain-back path {
+        fill: #1a202c;
+    }
+    
+    .mountain-mid path {
+        fill: #2d3748;
+    }
+    
+    .mountain-front path {
+        fill: #4a5568;
+    }
+}
+
+/* Light mode adjustments */
+@media (prefers-color-scheme: light) {
+    .background-container {
+        background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e0 50%, #a0aec0 100%);
+    }
+    
+    .mountain-back path {
+        fill: #4a5568;
+    }
+    
+    .mountain-mid path {
+        fill: #2d3748;
+    }
+    
+    .mountain-front path {
+        fill: #1a202c;
+    }
+    
+    .fog-1 ellipse,
+    .fog-2 ellipse {
+        fill: rgba(255, 255, 255, 0.8);
+    }
+}
