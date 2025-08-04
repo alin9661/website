@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation 09: 3D Parallax with Comic Panels</title>
+    <link rel="stylesheet" href="animation.css">
+    <link rel="stylesheet" href="background.css">
+</head>
+<body>
+    <!-- Comic Panel Background -->
+    <div class="background-container">
+        <div class="comic-strip">
+            <!-- Panel 1: Origin Story -->
+            <div class="comic-panel panel-1" data-panel="1">
+                <div class="panel-content">
+                    <div class="speech-bubble bubble-top">
+                        "In the beginning..."
+                    </div>
+                    <div class="character character-hero"></div>
+                    <div class="panel-effects">
+                        <div class="effect-burst"></div>
+                    </div>
+                </div>
+                <div class="panel-border"></div>
+            </div>
+
+            <!-- Panel 2: The Challenge -->
+            <div class="comic-panel panel-2" data-panel="2">
+                <div class="panel-content">
+                    <div class="speech-bubble bubble-right">
+                        "A new challenge appears!"
+                    </div>
+                    <div class="character character-villain"></div>
+                    <div class="panel-effects">
+                        <div class="effect-lightning"></div>
+                    </div>
+                </div>
+                <div class="panel-border"></div>
+            </div>
+
+            <!-- Panel 3: The Journey -->
+            <div class="comic-panel panel-3" data-panel="3">
+                <div class="panel-content">
+                    <div class="speech-bubble bubble-left">
+                        "The journey begins..."
+                    </div>
+                    <div class="character character-sidekick"></div>
+                    <div class="panel-effects">
+                        <div class="effect-speed-lines"></div>
+                    </div>
+                </div>
+                <div class="panel-border"></div>
+            </div>
+
+            <!-- Panel 4: The Discovery -->
+            <div class="comic-panel panel-4" data-panel="4">
+                <div class="panel-content">
+                    <div class="speech-bubble bubble-center">
+                        "Discovery awaits!"
+                    </div>
+                    <div class="character character-mentor"></div>
+                    <div class="panel-effects">
+                        <div class="effect-sparkle"></div>
+                    </div>
+                </div>
+                <div class="panel-border"></div>
+            </div>
+
+            <!-- Panel 5: The Resolution -->
+            <div class="comic-panel panel-5" data-panel="5">
+                <div class="panel-content">
+                    <div class="speech-bubble bubble-bottom">
+                        "Victory is ours!"
+                    </div>
+                    <div class="character character-team"></div>
+                    <div class="panel-effects">
+                        <div class="effect-celebration"></div>
+                    </div>
+                </div>
+                <div class="panel-border"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3D Parallax Text Content -->
+    <div class="content-container">
+        <!-- Hero Section with Multi-Layer 3D Text -->
+        <section class="hero-section">
+            <div class="text-3d-container">
+                <h1 class="text-3d-background">DIMENSION</h1>
+                <h1 class="text-3d-shadow">DIMENSION</h1>
+                <h1 class="text-3d-foreground">DIMENSION</h1>
+            </div>
+            <div class="subtitle-3d-container">
+                <p class="text-3d-background">Exploring Depth in Digital Space</p>
+                <p class="text-3d-shadow">Exploring Depth in Digital Space</p>
+                <p class="text-3d-foreground">Exploring Depth in Digital Space</p>
+            </div>
+        </section>
+
+        <!-- Content Sections with Layered 3D Text -->
+        <section class="content-section">
+            <div class="text-3d-container">
+                <div class="text-3d-background">Stories unfold</div>
+                <div class="text-3d-shadow">Stories unfold</div>
+                <div class="text-3d-foreground">Stories unfold</div>
+            </div>
+            <div class="text-3d-container">
+                <div class="text-3d-background">Frame by frame</div>
+                <div class="text-3d-shadow">Frame by frame</div>
+                <div class="text-3d-foreground">Frame by frame</div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="text-3d-container">
+                <div class="text-3d-background">Each panel reveals</div>
+                <div class="text-3d-shadow">Each panel reveals</div>
+                <div class="text-3d-foreground">Each panel reveals</div>
+            </div>
+            <div class="text-3d-container">
+                <div class="text-3d-background">New dimensions</div>
+                <div class="text-3d-shadow">New dimensions</div>
+                <div class="text-3d-foreground">New dimensions</div>
+            </div>
+        </section>
+
+        <!-- Interactive Navigation -->
+        <section class="navigation-section">
+            <div class="panel-navigator">
+                <button class="nav-button" data-panel="1">Origin</button>
+                <button class="nav-button" data-panel="2">Challenge</button>
+                <button class="nav-button" data-panel="3">Journey</button>
+                <button class="nav-button" data-panel="4">Discovery</button>
+                <button class="nav-button" data-panel="5">Resolution</button>
+            </div>
+            <div class="scroll-indicator">
+                <div class="indicator-track">
+                    <div class="indicator-thumb"></div>
+                </div>
+                <span class="indicator-text">Scroll to explore panels</span>
+            </div>
+        </section>
+
+        <!-- Feature Showcase -->
+        <section class="features-section">
+            <div class="text-3d-container">
+                <div class="text-3d-background">Features</div>
+                <div class="text-3d-shadow">Features</div>
+                <div class="text-3d-foreground">Features</div>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-item" data-depth="1">
+                    <div class="text-3d-container small">
+                        <div class="text-3d-background">3D Depth Layers</div>
+                        <div class="text-3d-shadow">3D Depth Layers</div>
+                        <div class="text-3d-foreground">3D Depth Layers</div>
+                    </div>
+                </div>
+                <div class="feature-item" data-depth="2">
+                    <div class="text-3d-container small">
+                        <div class="text-3d-background">Comic Storytelling</div>
+                        <div class="text-3d-shadow">Comic Storytelling</div>
+                        <div class="text-3d-foreground">Comic Storytelling</div>
+                    </div>
+                </div>
+                <div class="feature-item" data-depth="3">
+                    <div class="text-3d-container small">
+                        <div class="text-3d-background">Parallax Motion</div>
+                        <div class="text-3d-shadow">Parallax Motion</div>
+                        <div class="text-3d-foreground">Parallax Motion</div>
+                    </div>
+                </div>
+                <div class="feature-item" data-depth="4">
+                    <div class="text-3d-container small">
+                        <div class="text-3d-background">Interactive Navigation</div>
+                        <div class="text-3d-shadow">Interactive Navigation</div>
+                        <div class="text-3d-foreground">Interactive Navigation</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <section class="footer-section">
+            <div class="text-3d-container">
+                <div class="text-3d-background">Animation 09</div>
+                <div class="text-3d-shadow">Animation 09</div>
+                <div class="text-3d-foreground">Animation 09</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="background.js"></script>
+    <script src="animation.js"></script>
+    <script>
+        // Initialize animations when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize comic panel background
+            const comicPanels = new ComicPanelBackground({
+                scrollSpeed: 0.5,
+                panelSpacing: 100,
+                autoProgress: false,
+                loopAnimation: true
+            });
+            
+            // Initialize 3D parallax animation
+            const parallax3D = new Parallax3DAnimation({
+                depthLayers: 3,
+                parallaxIntensity: 0.4,
+                rotationEnabled: true,
+                shadowOffset: 8
+            });
+            
+            comicPanels.init();
+            parallax3D.init();
+            
+            console.log('Animation 09: 3D Parallax with Comic Panels initialized');
+        });
+    </script>
+</body>
+</html>
