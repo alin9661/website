@@ -1,0 +1,171 @@
+{
+  "project": {
+    "name": "Animation Worktree Collection",
+    "description": "10 isolated git worktrees for text animations with parallax backgrounds",
+    "created": "2025-08-01",
+    "version": "1.0.0",
+    "repository": "/Users/aaronlin/Downloads/Learning/personal-website"
+  },
+  "worktrees": [
+    {
+      "id": "01",
+      "name": "Scrambled Decode with Video Parallax",
+      "path": "./worktrees/animation-01-scrambled-decode-video-parallax",
+      "branch": "feature/animation-01-scrambled-decode-video-parallax",
+      "animation_type": "Scrambled → Decode",
+      "background_type": "Video Parallax",
+      "description": "Text appears jumbled, then resolves to legible words with subtle video parallax background",
+      "status": "template_complete",
+      "technologies": ["CSS Animations", "JavaScript Classes", "Video API", "Parallax"],
+      "files_created": ["index.html", "animation.css", "animation.js", "background.css", "background.js", "config.json", "README.md"]
+    },
+    {
+      "id": "02",
+      "name": "3D Flip with Layered Illustration",
+      "path": "./worktrees/animation-02-3d-flip-layered-illustration",
+      "branch": "feature/animation-02-3d-flip-layered-illustration",
+      "animation_type": "Rotating 3-D Flip",
+      "background_type": "Layered Illustration",
+      "description": "Each keyword flips on the Y-axis like rolling cards with multi-layer SVG artwork moving at varying speeds",
+      "status": "worktree_created",
+      "technologies": ["CSS 3D Transforms", "SVG Animations", "Perspective", "Layer Management"],
+      "files_created": []
+    },
+    {
+      "id": "03",
+      "name": "Morphing with Starfield",
+      "path": "./worktrees/animation-03-morphing-starfield",
+      "branch": "feature/animation-03-morphing-starfield",
+      "animation_type": "Morphing / Cross-fade",
+      "background_type": "Starfield / Space",
+      "description": "One phrase smoothly warps into the next with infinite star-scatter giving depth to space theme",
+      "status": "worktree_created",
+      "technologies": ["SVG Morphing", "Canvas Stars", "WebGL", "Path Interpolation"],
+      "files_created": []
+    },
+    {
+      "id": "04",
+      "name": "Stroke Drawing with Waves",
+      "path": "./worktrees/animation-04-stroke-drawing-waves",
+      "branch": "feature/animation-04-stroke-drawing-waves",
+      "animation_type": "Stroke-Drawing",
+      "background_type": "Waves / Fluid Horizons",
+      "description": "Outlines of letters are hand-drawn before filling with SVG sine-wave layers creating ocean vibe",
+      "status": "worktree_created",
+      "technologies": ["SVG Path Animation", "Stroke Dasharray", "Canvas Waves", "Fluid Simulation"],
+      "files_created": []
+    },
+    {
+      "id": "05",
+      "name": "Neon Glow with Isometric Cityscape",
+      "path": "./worktrees/animation-05-neon-glow-isometric",
+      "branch": "feature/animation-05-neon-glow-isometric",
+      "animation_type": "Neon Glow Pulse",
+      "background_type": "Isometric Cityscape",
+      "description": "Letters emit periodic glow that ramps up & down with 3-D isometric buildings sliding at different rates",
+      "status": "worktree_created",
+      "technologies": ["CSS Text Shadow", "Glow Effects", "Isometric CSS", "Transform3D"],
+      "files_created": []
+    },
+    {
+      "id": "06",
+      "name": "Liquid Fill with Zoom Photography",
+      "path": "./worktrees/animation-06-liquid-fill-zoom-photo",
+      "branch": "feature/animation-06-liquid-fill-zoom-photo",
+      "animation_type": "Liquid Fill",
+      "background_type": "Scroll-Zoom Photography",
+      "description": "Color 'water' rises inside hollow typography with background photo slowly zooming in as user scrolls",
+      "status": "worktree_created",
+      "technologies": ["CSS Clip-path", "Liquid Animation", "Background Zoom", "Scroll Effects"],
+      "files_created": []
+    },
+    {
+      "id": "07",
+      "name": "Bouncing Characters with Mountains",
+      "path": "./worktrees/animation-07-bouncing-chars-mountains",
+      "branch": "feature/animation-07-bouncing-chars-mountains",
+      "animation_type": "Bouncing Characters",
+      "background_type": "SVG Mountains with Fog",
+      "description": "Individual letters hop in subtle stochastic fashion with mountains parallax + translucent fog layers drifting",
+      "status": "worktree_created",
+      "technologies": ["Individual Letter Animation", "Stochastic Timing", "SVG Landscapes", "Fog Effects"],
+      "files_created": []
+    },
+    {
+      "id": "08",
+      "name": "Slide Up with Water Ripple",
+      "path": "./worktrees/animation-08-slide-up-ripple",
+      "branch": "feature/animation-08-slide-up-ripple",
+      "animation_type": "Scroll-Triggered Slide-Up",
+      "background_type": "Water‐Ripple Canvas",
+      "description": "Each line animates when it enters the viewport with mouse/touch creating ripple distortions",
+      "status": "worktree_created",
+      "technologies": ["Intersection Observer", "Viewport Triggers", "Canvas Ripples", "Mouse Tracking"],
+      "files_created": []
+    },
+    {
+      "id": "09",
+      "name": "3D Parallax with Comic Panels",
+      "path": "./worktrees/animation-09-3d-parallax-comic",
+      "branch": "feature/animation-09-3d-parallax-comic",
+      "animation_type": "3-D Depth Parallax Text",
+      "background_type": "Horizontal Comic Panels",
+      "description": "Foreground letters move faster than background shadow with side-scrolling panels revealing storyboard narrative",
+      "status": "worktree_created",
+      "technologies": ["3D Perspective", "Depth Layers", "Horizontal Scroll", "Comic Layout"],
+      "files_created": []
+    },
+    {
+      "id": "10",
+      "name": "Particle Dissolve with Color Gradient",
+      "path": "./worktrees/animation-10-particle-dissolve-gradient",
+      "branch": "feature/animation-10-particle-dissolve-gradient",
+      "animation_type": "Particle Dissolve / Assemble",
+      "background_type": "Color-Shift Gradient",
+      "description": "Text breaks into particles then re-forms elsewhere with hue rotating subtly in response to scroll position",
+      "status": "worktree_created",
+      "technologies": ["Particle Systems", "Canvas Animation", "Dynamic Gradients", "Hue Rotation"],
+      "files_created": []
+    }
+  ],
+  "statistics": {
+    "total_worktrees": 10,
+    "total_branches": 10,
+    "templates_completed": 1,
+    "base_commit": "0132bfc",
+    "estimated_disk_usage": "~500MB",
+    "creation_time": "2025-08-01T12:00:00Z"
+  },
+  "file_structure_template": {
+    "standard_files": [
+      "index.html",
+      "animation.css",
+      "animation.js",
+      "background.css",
+      "background.js",
+      "config.json",
+      "README.md"
+    ],
+    "optional_directories": [
+      "assets/",
+      "images/",
+      "videos/"
+    ]
+  },
+  "usage_instructions": {
+    "navigate_to_worktree": "cd ./worktrees/{animation-name}/",
+    "start_development": "Open index.html in browser or use local server",
+    "list_all_worktrees": "git worktree list",
+    "remove_worktree": "git worktree remove ./worktrees/{animation-name}/",
+    "merge_to_main": "git checkout main && git merge {branch-name}"
+  },
+  "next_steps": [
+    "Implement remaining 9 animation templates",
+    "Add assets (videos, images, fonts) to respective worktrees",
+    "Create demo index page linking to all animations",
+    "Test cross-browser compatibility",
+    "Optimize for mobile performance",
+    "Add accessibility features",
+    "Create build scripts for production deployment"
+  ]
+}
