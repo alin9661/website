@@ -1,0 +1,67 @@
+{
+  "animation": {
+    "name": "Text Morphing",
+    "type": "svg-path-morphing",
+    "morphDuration": 2000,
+    "autoPlay": true,
+    "cycleInterval": 3000,
+    "easing": "cubic-bezier(0.4, 0.0, 0.2, 1)",
+    "fontSize": 120,
+    "fontFamily": "Arial Black, sans-serif",
+    "letterSpacing": 20,
+    "phrases": [
+      "INNOVATE",
+      "EXPLORE",
+      "CREATE",
+      "DISCOVER",
+      "IMAGINE",
+      "DESIGN",
+      "INSPIRE",
+      "EVOLVE"
+    ]
+  },
+  "background": {
+    "name": "Starfield",
+    "type": "canvas-webgl-starfield",
+    "starCount": 800,
+    "starLayers": 3,
+    "starSizes": [0.5, 1, 1.5, 2],
+    "colors": ["#ffffff", "#b3d9ff", "#ffffcc", "#ffb3ba"],
+    "twinkleSpeed": 0.02,
+    "driftSpeed": 0.1,
+    "useWebGL": true,
+    "enableShootingStars": true,
+    "shootingStarInterval": 8000,
+    "mouseParallax": true,
+    "nebula": {
+      "enabled": true,
+      "colors": [
+        "rgba(138, 43, 226, 0.1)",
+        "rgba(30, 144, 255, 0.1)",
+        "rgba(255, 255, 255, 0.02)"
+      ],
+      "rotationSpeed": 60
+    }
+  },
+  "performance": {
+    "useWebGL": true,
+    "fallbackToCanvas": true,
+    "enableHardwareAcceleration": true,
+    "reduceMotionSupport": true,
+    "mobileOptimizations": true,
+    "maxFPS": 60,
+    "adaptiveQuality": true
+  },
+  "interaction": {
+    "mouseParallax": true,
+    "clickToMorph": true,
+    "keyboardControls": true,
+    "touchSupport": true
+  },
+  "metadata": {
+    "created": "2025-08-01",
+    "version": "1.0.0",
+    "description": "Smooth SVG text morphing with immersive WebGL starfield background",
+    "tags": ["svg-morphing", "starfield", "webgl", "canvas", "space", "universe", "text-animation"]
+  }
+}

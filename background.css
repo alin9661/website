@@ -1,0 +1,281 @@
+/* Animation 03: Starfield Background Styles */
+
+/* CSS Custom Properties for Starfield */
+:root {
+    --star-color-bright: #ffffff;
+    --star-color-dim: #9090ff;
+    --star-glow-color: rgba(100, 100, 255, 0.5);
+    --nebula-color-1: rgba(138, 43, 226, 0.1);
+    --nebula-color-2: rgba(30, 144, 255, 0.1);
+    --starfield-depth: 1000px;
+}
+
+/* Canvas Containers */
+.starfield-canvas,
+.starfield-webgl {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.starfield-webgl {
+    display: none; /* Hidden by default, enabled if WebGL is supported */
+}
+
+/* Fallback gradient background */
+.animation-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at center, 
+        transparent 0%,
+        rgba(10, 10, 30, 0.4) 40%,
+        rgba(0, 0, 15, 0.8) 100%),
+        linear-gradient(180deg, 
+        #000011 0%, 
+        #000033 50%, 
+        #000011 100%);
+    z-index: 0;
+    animation: nebulaPulse 20s ease-in-out infinite;
+}
+
+/* Nebula effect animation */
+@keyframes nebulaPulse {
+    0%, 100% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+/* Additional atmospheric layers */
+.animation-container::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    right: -50%;
+    bottom: -50%;
+    background: radial-gradient(circle at 20% 80%, 
+        var(--nebula-color-1) 0%, 
+        transparent 50%),
+        radial-gradient(circle at 80% 20%, 
+        var(--nebula-color-2) 0%, 
+        transparent 50%),
+        radial-gradient(circle at 40% 40%, 
+        rgba(255, 255, 255, 0.02) 0%, 
+        transparent 50%);
+    z-index: 2;
+    animation: nebulaRotate 60s linear infinite;
+    pointer-events: none;
+    mix-blend-mode: screen;
+}
+
+@keyframes nebulaRotate {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+    50% {
+        transform: rotate(180deg) scale(1.1);
+    }
+    100% {
+        transform: rotate(360deg) scale(1);
+    }
+}
+
+/* Shooting star effect (CSS only fallback) */
+.shooting-star {
+    position: fixed;
+    width: 2px;
+    height: 2px;
+    background: white;
+    box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    opacity: 0;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.shooting-star::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100px;
+    height: 1px;
+    background: linear-gradient(90deg, 
+        rgba(255, 255, 255, 0.8) 0%, 
+        transparent 100%);
+    transform: translateX(-100px);
+    transform-origin: right center;
+}
+
+.shooting-star.animate {
+    animation: shootingStar 2s ease-out forwards;
+}
+
+@keyframes shootingStar {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(-45deg);
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(500px, 500px) rotate(-45deg);
+    }
+}
+
+/* Depth layers for parallax effect */
+.star-layer-near {
+    opacity: 1;
+    filter: blur(0px);
+    animation: starDrift 50s linear infinite;
+}
+
+.star-layer-mid {
+    opacity: 0.7;
+    filter: blur(0.5px);
+    animation: starDrift 80s linear infinite;
+}
+
+.star-layer-far {
+    opacity: 0.4;
+    filter: blur(1px);
+    animation: starDrift 120s linear infinite;
+}
+
+@keyframes starDrift {
+    0% {
+        transform: translateX(0) translateY(0);
+    }
+    100% {
+        transform: translateX(-50px) translateY(-30px);
+    }
+}
+
+/* Twinkling effect for stars */
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* Performance mode (reduced effects) */
+@media (prefers-reduced-motion: reduce) {
+    .animation-container::before,
+    .animation-container::after {
+        animation: none;
+    }
+    
+    .star-layer-near,
+    .star-layer-mid,
+    .star-layer-far {
+        animation: none;
+    }
+    
+    .shooting-star {
+        display: none;
+    }
+}
+
+/* High contrast mode adjustments */
+@media (prefers-contrast: high) {
+    .starfield-canvas {
+        opacity: 0.5;
+    }
+    
+    .animation-container::before,
+    .animation-container::after {
+        display: none;
+    }
+}
+
+/* Light mode adjustments */
+@media (prefers-color-scheme: light) {
+    .animation-container::before {
+        background: radial-gradient(ellipse at center, 
+            rgba(200, 200, 255, 0.2) 0%,
+            rgba(150, 150, 200, 0.4) 40%,
+            rgba(100, 100, 150, 0.6) 100%);
+    }
+    
+    .animation-container::after {
+        mix-blend-mode: multiply;
+        opacity: 0.3;
+    }
+    
+    :root {
+        --star-color-bright: #4040ff;
+        --star-color-dim: #8080ff;
+        --star-glow-color: rgba(100, 100, 255, 0.3);
+    }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+    .animation-container::after {
+        animation-duration: 90s;
+    }
+    
+    .star-layer-near,
+    .star-layer-mid,
+    .star-layer-far {
+        animation-duration: 80s, 120s, 180s;
+    }
+}
+
+/* Loading state */
+.starfield-canvas.loading {
+    opacity: 0;
+}
+
+.starfield-canvas.loaded {
+    opacity: 1;
+    transition: opacity 2s ease-in;
+}
+
+/* WebGL support */
+.webgl-supported .starfield-canvas {
+    display: none;
+}
+
+.webgl-supported .starfield-webgl {
+    display: block;
+}
+
+/* Depth of field effect */
+.starfield-container {
+    perspective: var(--starfield-depth);
+    perspective-origin: center center;
+}
+
+/* GPU optimization */
+.starfield-canvas,
+.starfield-webgl,
+.animation-container::before,
+.animation-container::after {
+    will-change: transform, opacity;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}

@@ -1,0 +1,350 @@
+/* Animation 03: Morphing Text Animation Styles */
+
+/* CSS Custom Properties for Dynamic Control */
+:root {
+    --morph-duration: 2s;
+    --morph-easing: cubic-bezier(0.4, 0.0, 0.2, 1);
+    --text-glow-color: rgba(102, 126, 234, 0.6);
+    --text-primary-color: #667eea;
+    --text-secondary-color: #764ba2;
+    --text-tertiary-color: #f093fb;
+    --control-bg: rgba(255, 255, 255, 0.1);
+    --control-hover-bg: rgba(255, 255, 255, 0.2);
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #000;
+    color: white;
+    overflow: hidden;
+    position: relative;
+    height: 100vh;
+}
+
+/* Main Animation Container */
+.animation-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+/* Text Morphing Section */
+.text-morphing-section {
+    position: relative;
+    z-index: 10;
+    width: 90%;
+    max-width: 1000px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* SVG Container */
+.morphing-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 30px var(--text-glow-color));
+    transition: filter 0.3s ease;
+}
+
+.morphing-svg:hover {
+    filter: drop-shadow(0 0 40px var(--text-glow-color)) brightness(1.1);
+}
+
+/* Morphing Text Paths */
+.morphing-text,
+.morphing-text-secondary {
+    transition: all var(--morph-duration) var(--morph-easing);
+    transform-origin: center center;
+    will-change: d, opacity, transform;
+}
+
+/* Text morphing states */
+.morphing-text.morphing {
+    animation: morphPulse var(--morph-duration) var(--morph-easing);
+}
+
+.morphing-text-secondary.morphing {
+    animation: morphPulsSecondary var(--morph-duration) var(--morph-easing);
+}
+
+@keyframes morphPulse {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1.02);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes morphPulseSecondary {
+    0% {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Hidden Text Queue (for accessibility) */
+.text-queue {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* Control Panel */
+.control-panel {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 1rem;
+    z-index: 20;
+    backdrop-filter: blur(10px);
+    background: var(--control-bg);
+    padding: 0.5rem;
+    border-radius: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.control-btn {
+    width: 3rem;
+    height: 3rem;
+    border: none;
+    background: var(--control-bg);
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.control-btn:hover {
+    background: var(--control-hover-bg);
+    transform: scale(1.1);
+}
+
+.control-btn:active {
+    transform: scale(0.95);
+}
+
+.control-btn svg {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s ease;
+}
+
+.control-btn:hover svg {
+    transform: scale(1.1);
+}
+
+/* Ripple effect for buttons */
+.control-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.control-btn:active::after {
+    width: 100px;
+    height: 100px;
+}
+
+/* Loading state */
+.morphing-svg.loading {
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+.morphing-svg.loaded {
+    opacity: 1;
+    transform: scale(1);
+    transition: all 1s ease;
+}
+
+/* Text gradient animation */
+@keyframes gradientShift {
+    0% {
+        stop-color: var(--text-primary-color);
+    }
+    33% {
+        stop-color: var(--text-secondary-color);
+    }
+    66% {
+        stop-color: var(--text-tertiary-color);
+    }
+    100% {
+        stop-color: var(--text-primary-color);
+    }
+}
+
+#textGradient stop {
+    animation: gradientShift 10s ease-in-out infinite;
+}
+
+#textGradient stop:nth-child(2) {
+    animation-delay: 3.33s;
+}
+
+#textGradient stop:nth-child(3) {
+    animation-delay: 6.66s;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .text-morphing-section {
+        height: 200px;
+    }
+    
+    .control-panel {
+        bottom: 1rem;
+        gap: 0.5rem;
+        padding: 0.4rem;
+    }
+    
+    .control-btn {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+    
+    .control-btn svg {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .text-morphing-section {
+        height: 150px;
+    }
+    
+    .morphing-svg {
+        filter: drop-shadow(0 0 20px var(--text-glow-color));
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --morph-duration: 0.5s;
+    }
+    
+    .morphing-text,
+    .morphing-text-secondary {
+        transition: opacity 0.5s ease;
+    }
+    
+    @keyframes morphPulse,
+    @keyframes morphPulseSecondary {
+        0%, 100% {
+            opacity: 1;
+            transform: none;
+        }
+    }
+    
+    #textGradient stop {
+        animation: none;
+    }
+    
+    .control-btn {
+        transition: opacity 0.3s ease;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .morphing-svg {
+        filter: drop-shadow(0 0 5px white);
+    }
+    
+    .morphing-text,
+    .morphing-text-secondary {
+        fill: white !important;
+        stroke: black !important;
+        stroke-width: 2px !important;
+    }
+    
+    .control-panel {
+        background: black;
+        border: 2px solid white;
+    }
+    
+    .control-btn {
+        background: white;
+        color: black;
+    }
+}
+
+/* Dark Mode (default) */
+@media (prefers-color-scheme: light) {
+    body {
+        background: #f5f5f5;
+        color: #333;
+    }
+    
+    .control-panel {
+        background: rgba(0, 0, 0, 0.1);
+        border-color: rgba(0, 0, 0, 0.2);
+    }
+    
+    .control-btn {
+        background: rgba(0, 0, 0, 0.1);
+        color: #333;
+    }
+    
+    .control-btn:hover {
+        background: rgba(0, 0, 0, 0.2);
+    }
+}
+
+/* Performance optimizations */
+.morphing-text,
+.morphing-text-secondary {
+    will-change: d, opacity, transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+/* Hidden elements */
+.text-phrases {
+    display: none !important;
+}
