@@ -1,24 +1,58 @@
 import Image from "next/image";
+import Link from "next/link";
 import Header from "./components/Header";
 import Section from "./components/Section";
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center min-h-screen p-8 pb-20 gap-16 font-[family-name:var(--font-geist-sans)]">
-      <Header />
+    <div className="relative min-h-screen font-[family-name:var(--font-geist-sans)]">
+      {/* Noise texture overlay */}
+      <div className="noise-texture" />
       
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Section 
-          className={`font-black`}
-          title={"I'm Aaron"}
-        >
-          About me
-        </Section>
-        <Section 
-          className={`font-black`}
-          title={"An interesting title"}
-        >
-          Anotha One
+      {/* Animated geometric shapes */}
+      <div className="fixed top-20 left-10 w-64 h-64 bg-gradient-to-br from-blue-500/10 to-purple-500/10 rounded-full blur-3xl float-animation" />
+      <div className="fixed bottom-20 right-10 w-80 h-80 bg-gradient-to-br from-purple-500/10 to-pink-500/10 rounded-full blur-3xl float-animation" style={{ animationDelay: '3s' }} />
+      
+      <div className="relative z-10 grid grid-rows-[20px_1fr_20px] items-center min-h-screen p-8 pb-20 gap-16">
+        <Header />
+      
+        <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
+          <Section 
+            className={`font-black glass rounded-2xl p-8 shadow-xl hover:shadow-2xl transition-all duration-300`}
+            title={"Welcome to Aaron Lin's"}
+          >
+            <div className="space-y-6">
+              <p className="text-lg text-gray-600 dark:text-gray-300">
+              Creative Developer & Animation Specialist
+            </p>
+              <Link 
+                href="/portfolio"
+                className="inline-block bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-4 rounded-xl font-medium transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+              >
+              View Portfolio & Animations
+            </Link>
+          </div>
+          </Section>
+          <Section 
+            className={`font-black section-alt rounded-2xl p-8`}
+            title={"Featured Content"}
+          >
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="glass p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                <h3 className="text-xl font-semibold mb-3 gradient-text">10 Unique Animations</h3>
+                <p className="text-gray-600 dark:text-gray-300 mb-4">Explore cutting-edge text animations with parallax backgrounds</p>
+                <Link href="/portfolio#animations" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 transition-colors inline-flex items-center gap-2">
+                  View Animation Lab →
+              </Link>
+              </div>
+              <div className="glass p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                <h3 className="text-xl font-semibold mb-3 gradient-text">Interactive Projects</h3>
+                <p className="text-gray-600 dark:text-gray-300 mb-4">Full-stack applications with immersive user experiences</p>
+                <Link href="/portfolio#projects" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 transition-colors inline-flex items-center gap-2">
+                  See Projects →
+              </Link>
+            </div>
+          </div>
         </Section>
         
         {/* <Image
@@ -67,8 +101,8 @@ export default function Home() {
             Read our docs
           </a>
         </div> */}
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
+        </main>
+        <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
         <a
           className="flex items-center gap-2 hover:underline hover:underline-offset-4"
           href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
@@ -115,6 +149,7 @@ export default function Home() {
           Go to nextjs.org →
         </a>
       </footer>
+      </div>
     </div>
   );
 }
