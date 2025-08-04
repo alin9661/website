@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation 06: Liquid Fill with Zoom Photography</title>
+    <link rel="stylesheet" href="animation.css">
+    <link rel="stylesheet" href="background.css">
+</head>
+<body>
+    <div class="background-container">
+        <div class="photo-zoom">
+            <div class="photo-layer photo-layer-1"></div>
+            <div class="photo-layer photo-layer-2"></div>
+            <div class="photo-layer photo-layer-3"></div>
+        </div>
+    </div>
+
+    <main class="content">
+        <div class="text-container">
+            <h1 class="liquid-text" data-text="LIQUID DREAMS">
+                <span class="text-outline">LIQUID DREAMS</span>
+                <div class="liquid-fill">
+                    <div class="liquid-wave wave-1"></div>
+                    <div class="liquid-wave wave-2"></div>
+                    <div class="liquid-wave wave-3"></div>
+                    <div class="liquid-content">LIQUID DREAMS</div>
+                </div>
+            </h1>
+            <p class="liquid-subtitle" data-text="Fluid Typography Experience">
+                <span class="text-outline">Fluid Typography Experience</span>
+                <div class="liquid-fill subtitle-fill">
+                    <div class="liquid-wave wave-1"></div>
+                    <div class="liquid-wave wave-2"></div>
+                    <div class="liquid-content">Fluid Typography Experience</div>
+                </div>
+            </p>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="indicator-text">Scroll to fill</div>
+            <div class="indicator-arrow">↓</div>
+        </div>
+    </main>
+
+    <div class="spacer-content">
+        <!-- Additional content to enable scrolling -->
+        <section class="demo-section">
+            <h2>Experience the Flow</h2>
+            <p>Watch as the liquid fills the typography while the background zooms in response to your scroll.</p>
+        </section>
+        
+        <section class="demo-section">
+            <h2>Smooth Transitions</h2>
+            <p>The liquid animation creates a mesmerizing effect as colors blend and flow through the text.</p>
+        </section>
+        
+        <section class="demo-section">
+            <h2>Interactive Design</h2>
+            <p>Every scroll movement creates a unique visual experience with dynamic photo zooming.</p>
+        </section>
+    </div>
+
+    <script src="animation.js"></script>
+    <script src="background.js"></script>
+    <script>
+        // Initialize animations when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            const liquidAnimation = new LiquidFillAnimation();
+            const photoZoom = new PhotoZoomBackground();
+            
+            liquidAnimation.init();
+            photoZoom.init();
+        });
+    </script>
+</body>
+</html>

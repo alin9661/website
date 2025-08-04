@@ -1,0 +1,83 @@
+{
+  "animation": {
+    "name": "Liquid Fill",
+    "type": "scroll-driven-fill",
+    "fillSpeed": 0.02,
+    "maxFillHeight": 100,
+    "waveAmplitude": 20,
+    "waveFrequency": 0.01,
+    "scrollSensitivity": 0.8,
+    "autoFill": false,
+    "fillDirection": "bottom-to-top",
+    "liquidColors": ["#00d4ff", "#0099cc", "#ff6b6b", "#4ecdc4"],
+    "clipPathSteps": 20
+  },
+  "background": {
+    "name": "Scroll-Zoom Photography",
+    "type": "photo-parallax-zoom",
+    "maxZoom": 1.5,
+    "minZoom": 1.0,
+    "zoomSensitivity": 0.8,
+    "parallaxIntensity": 0.4,
+    "blurIntensity": 5,
+    "layerCount": 3,
+    "photoUrls": [
+      "./assets/photo1.jpg",
+      "./assets/photo2.jpg", 
+      "./assets/photo3.jpg"
+    ],
+    "fallbackGradients": [
+      "linear-gradient(135deg, #00d4ff, #0099cc)",
+      "radial-gradient(circle, #4ecdc4, #0099cc)",
+      "linear-gradient(225deg, #ff6b6b, #2d1b69)"
+    ]
+  },
+  "content": {
+    "title": "LIQUID DREAMS",
+    "subtitle": "Fluid Typography Experience",
+    "theme": "liquid-photography"
+  },
+  "performance": {
+    "useWillChange": true,
+    "enableMouseParallax": true,
+    "scrollThrottle": 16,
+    "resizeThrottle": 250,
+    "reduceMotionSupport": true,
+    "mobileOptimizations": true,
+    "touchOptimizations": true
+  },
+  "responsive": {
+    "mobileZoomReduction": 0.7,
+    "mobileBlurReduction": 0.5,
+    "mobileParallaxReduction": 0.3,
+    "tabletBreakpoint": 768,
+    "mobileBreakpoint": 480
+  },
+  "accessibility": {
+    "respectReducedMotion": true,
+    "highContrastSupport": true,
+    "keyboardNavigation": true,
+    "scrollIndicators": true,
+    "staticFallback": true
+  },
+  "advanced": {
+    "clickToZoom": false,
+    "photoPreloading": true,
+    "layerBlending": true,
+    "depthOfField": true,
+    "colorGrading": true
+  },
+  "metadata": {
+    "created": "2025-08-02",
+    "version": "1.0.0",
+    "description": "Color 'water' rises inside hollow typography with background photo slowly zooming in as user scrolls",
+    "tags": ["liquid-fill", "scroll-zoom", "typography", "photography", "parallax", "clip-path"],
+    "technologies": ["CSS Clip-path", "Liquid Animation", "Background Zoom", "Scroll Effects", "JavaScript Classes"],
+    "browserSupport": {
+      "chrome": "58+",
+      "firefox": "54+",
+      "safari": "13+",
+      "edge": "79+"
+    }
+  }
+}
