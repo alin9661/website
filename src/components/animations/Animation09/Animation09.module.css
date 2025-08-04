@@ -1,0 +1,457 @@
+/* Animation 09: 3D Parallax Text Effects */
+
+.animationContainer {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* CSS Custom Properties */
+.animationContainer {
+  --depth-distance: 50px;
+  --parallax-intensity: 0.4;
+  --shadow-offset: 8px;
+  --text-perspective: 1000px;
+  --foreground-color: #ffffff;
+  --shadow-color: #666666;
+  --background-color: #333333;
+}
+
+/* Content Container */
+.contentContainer {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  padding: 2rem;
+  perspective: var(--text-perspective);
+  perspective-origin: center center;
+  color: var(--foreground-color);
+  font-family: 'Arial Black', Arial, sans-serif;
+}
+
+/* 3D Text Container Base */
+.text3dContainer {
+  position: relative;
+  display: inline-block;
+  transform-style: preserve-3d;
+  will-change: transform;
+  margin: 2rem 0;
+}
+
+.text3dContainer.small {
+  font-size: 0.9rem;
+  margin: 1rem 0;
+}
+
+/* 3D Text Layers */
+.text3dForeground,
+.text3dShadow,
+.text3dBackground {
+  position: relative;
+  display: block;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 0;
+  will-change: transform;
+}
+
+.text3dForeground {
+  color: var(--foreground-color);
+  z-index: 3;
+  transform: translateZ(calc(var(--depth-distance) * 1));
+  text-shadow: 
+    2px 2px 4px rgba(0, 0, 0, 0.5),
+    0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.text3dShadow {
+  position: absolute;
+  top: var(--shadow-offset);
+  left: var(--shadow-offset);
+  color: var(--shadow-color);
+  z-index: 2;
+  transform: translateZ(0px);
+  opacity: 0.6;
+}
+
+.text3dBackground {
+  position: absolute;
+  top: calc(var(--shadow-offset) * 2);
+  left: calc(var(--shadow-offset) * 2);
+  color: var(--background-color);
+  z-index: 1;
+  transform: translateZ(calc(var(--depth-distance) * -1));
+  opacity: 0.4;
+}
+
+/* Hero Section Styling */
+.heroSection {
+  text-align: center;
+  margin: 4rem 0 6rem 0;
+  transform-style: preserve-3d;
+}
+
+.heroSection .text3dContainer {
+  margin: 1rem 0;
+}
+
+.heroSection h1 {
+  font-size: clamp(3rem, 10vw, 8rem);
+  line-height: 0.9;
+}
+
+.subtitleContainer p {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+}
+
+/* Content Sections */
+.contentSection {
+  margin: 4rem 0;
+  max-width: 1000px;
+  text-align: center;
+  transform-style: preserve-3d;
+}
+
+.contentSection .text3dContainer {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  margin: 2rem 0;
+}
+
+/* Interactive Navigation */
+.navigationSection {
+  margin: 6rem 0;
+  text-align: center;
+}
+
+.panelNavigator {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.navButton {
+  padding: 0.8rem 1.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: var(--foreground-color);
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  transform: translateZ(10px);
+  backdrop-filter: blur(10px);
+}
+
+.navButton:hover,
+.navButton.active {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #4fc3f7;
+  transform: translateZ(15px) scale(1.05);
+  box-shadow: 0 5px 15px rgba(79, 195, 247, 0.3);
+}
+
+.scrollIndicator {
+  transform-style: preserve-3d;
+}
+
+.indicatorTrack {
+  width: 200px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  margin: 0 auto 1rem;
+  position: relative;
+  transform: translateZ(5px);
+}
+
+.indicatorThumb {
+  width: 40px;
+  height: 4px;
+  background: #4fc3f7;
+  border-radius: 2px;
+  transition: transform 0.3s ease;
+  box-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
+}
+
+.indicatorText {
+  font-size: 0.9rem;
+  opacity: 0.7;
+  transform: translateZ(8px);
+  display: inline-block;
+}
+
+/* Features Section */
+.featuresSection {
+  margin: 6rem 0;
+  text-align: center;
+}
+
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+  transform-style: preserve-3d;
+}
+
+.featureItem {
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+  transform-style: preserve-3d;
+}
+
+.featureItem[data-depth="1"] { transform: translateZ(10px); }
+.featureItem[data-depth="2"] { transform: translateZ(20px); }
+.featureItem[data-depth="3"] { transform: translateZ(15px); }
+.featureItem[data-depth="4"] { transform: translateZ(25px); }
+
+.featureItem:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateZ(30px) rotateY(5deg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Footer Section */
+.footerSection {
+  margin: 8rem 0 4rem 0;
+  text-align: center;
+}
+
+.footerSection .text3dContainer {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  opacity: 0.7;
+}
+
+/* Dynamic Parallax Classes (Applied by JavaScript) */
+.parallaxActive .text3dForeground {
+  animation: parallaxForeground 0.1s ease-out forwards;
+}
+
+.parallaxActive .text3dShadow {
+  animation: parallaxShadow 0.1s ease-out forwards;
+}
+
+.parallaxActive .text3dBackground {
+  animation: parallaxBackground 0.1s ease-out forwards;
+}
+
+@keyframes parallaxForeground {
+  to {
+    transform: translateZ(calc(var(--depth-distance) * 1)) 
+               translateX(var(--mouse-x, 0)) 
+               translateY(var(--mouse-y, 0));
+  }
+}
+
+@keyframes parallaxShadow {
+  to {
+    transform: translateZ(0px) 
+               translateX(calc(var(--mouse-x, 0) * 0.5)) 
+               translateY(calc(var(--mouse-y, 0) * 0.5));
+  }
+}
+
+@keyframes parallaxBackground {
+  to {
+    transform: translateZ(calc(var(--depth-distance) * -1)) 
+               translateX(calc(var(--mouse-x, 0) * -0.3)) 
+               translateY(calc(var(--mouse-y, 0) * -0.3));
+  }
+}
+
+/* Rotation Effects */
+.rotationActive {
+  animation: textRotation 0.2s ease-out forwards;
+}
+
+@keyframes textRotation {
+  to {
+    transform: rotateX(var(--rotation-x, 0deg)) 
+               rotateY(var(--rotation-y, 0deg));
+  }
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+  .animationContainer {
+    --depth-distance: 30px;
+    --shadow-offset: 4px;
+    --text-perspective: 800px;
+  }
+  
+  .contentContainer {
+    padding: 1rem;
+  }
+  
+  .heroSection {
+    margin: 2rem 0 4rem 0;
+  }
+  
+  .contentSection {
+    margin: 3rem 0;
+  }
+  
+  .featureGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .featureItem {
+    padding: 1.5rem;
+  }
+  
+  .navButton {
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .panelNavigator {
+    gap: 0.5rem;
+  }
+}
+
+/* Tablet Optimizations */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .featureGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .text3dContainer,
+  .featureItem,
+  .navButton {
+    transform: none !important;
+    animation: none !important;
+  }
+  
+  .contentContainer {
+    perspective: none;
+  }
+  
+  .text3dForeground,
+  .text3dShadow,
+  .text3dBackground {
+    position: static;
+    transform: none;
+  }
+  
+  .text3dShadow,
+  .text3dBackground {
+    display: none;
+  }
+  
+  .text3dForeground {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .animationContainer {
+    --foreground-color: #ffffff;
+    --shadow-color: #000000;
+    --background-color: #808080;
+  }
+  
+  .navButton {
+    border-color: #ffffff;
+    background: rgba(0, 0, 0, 0.8);
+  }
+  
+  .featureItem {
+    background: rgba(0, 0, 0, 0.9);
+    border-color: #ffffff;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .animationContainer {
+    --foreground-color: #f0f0f0;
+    --shadow-color: #404040;
+    --background-color: #1a1a1a;
+  }
+}
+
+/* Light Mode Adjustments */
+@media (prefers-color-scheme: light) {
+  .animationContainer {
+    --foreground-color: #1a1a1a;
+    --shadow-color: #cccccc;
+    --background-color: #e0e0e0;
+  }
+  
+  .navButton {
+    background: rgba(0, 0, 0, 0.1);
+    border-color: rgba(0, 0, 0, 0.3);
+    color: #1a1a1a;
+  }
+  
+  .featureItem {
+    background: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Print Styles */
+@media print {
+  .text3dContainer {
+    transform: none !important;
+    perspective: none;
+  }
+  
+  .text3dShadow,
+  .text3dBackground {
+    display: none;
+  }
+  
+  .text3dForeground {
+    color: #000000 !important;
+    text-shadow: none !important;
+    transform: none !important;
+  }
+  
+  .navButton,
+  .scrollIndicator {
+    display: none;
+  }
+}
+
+/* Animation Performance */
+.text3dForeground,
+.text3dShadow,
+.text3dBackground {
+  backface-visibility: hidden;
+  transform-origin: center center;
+}
+
+/* Focus States for Accessibility */
+.navButton:focus {
+  outline: 2px solid #4fc3f7;
+  outline-offset: 4px;
+}
+
+/* Ultra-wide Screen Support */
+@media (min-width: 1920px) {
+  .animationContainer {
+    --depth-distance: 80px;
+    --shadow-offset: 12px;
+    --text-perspective: 1500px;
+  }
+  
+  .heroSection h1 {
+    font-size: clamp(4rem, 12vw, 10rem);
+  }
+}

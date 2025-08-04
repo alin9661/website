@@ -1,0 +1,415 @@
+/* Animation 06: Liquid Fill Text Effect with Photo Zoom Background */
+
+.container {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.container:hover {
+  transform: scale(1.02);
+}
+
+.textContainer {
+  text-align: center;
+  position: relative;
+  z-index: 10;
+  margin-bottom: 2rem;
+}
+
+/* Liquid Text Styles */
+.liquidText {
+  font-size: clamp(4rem, 10vw, 10rem);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  position: relative;
+  display: inline-block;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  line-height: 1;
+}
+
+.liquidSubtitle {
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  position: relative;
+  display: inline-block;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/* Text Outline */
+.textOutline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  color: transparent;
+  -webkit-text-stroke: 3px #ffffff;
+  text-stroke: 3px #ffffff;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.liquidSubtitle .textOutline {
+  -webkit-text-stroke: 2px #ffffff;
+  text-stroke: 2px #ffffff;
+}
+
+/* Liquid Fill Container */
+.liquidFill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+  will-change: clip-path;
+  z-index: 2;
+  transition: clip-path 0.1s ease-out;
+}
+
+.subtitleFill {
+  background: linear-gradient(135deg, #4ecdc4, #ff6b6b);
+}
+
+/* Liquid Content */
+.liquidContent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, 
+    #00d4ff 0%, 
+    #0099cc 30%, 
+    #ff6b6b 60%, 
+    #4ecdc4 100%
+  );
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-fill-color: transparent;
+  animation: gradientFlow 8s ease-in-out infinite;
+  font-weight: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: inherit;
+}
+
+/* Liquid Waves */
+.liquidWave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 60px;
+  background: linear-gradient(135deg, 
+    rgba(0, 212, 255, 0.8) 0%, 
+    rgba(0, 153, 204, 0.9) 50%, 
+    rgba(255, 107, 107, 0.8) 100%
+  );
+  border-radius: 50% 50% 0 0;
+  will-change: transform;
+  z-index: 3;
+}
+
+.wave1 {
+  animation: waveFlow1 6s ease-in-out infinite;
+  opacity: 0.8;
+  z-index: 3;
+}
+
+.wave2 {
+  animation: waveFlow2 4s ease-in-out infinite;
+  opacity: 0.6;
+  z-index: 2;
+  height: 40px;
+  background: linear-gradient(135deg, 
+    rgba(78, 205, 196, 0.7) 0%, 
+    rgba(255, 107, 107, 0.8) 100%
+  );
+}
+
+.wave3 {
+  animation: waveFlow3 8s ease-in-out infinite;
+  opacity: 0.4;
+  z-index: 1;
+  height: 80px;
+  background: linear-gradient(135deg, 
+    rgba(0, 212, 255, 0.5) 0%, 
+    rgba(78, 205, 196, 0.6) 100%
+  );
+}
+
+/* Scroll Indicator */
+.scrollIndicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  opacity: 0.7;
+  animation: pulse 2s ease-in-out infinite;
+  z-index: 10;
+  color: #ffffff;
+}
+
+.indicatorText {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.1em;
+}
+
+.indicatorArrow {
+  font-size: 2rem;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+/* Spacer Content */
+.spacerContent {
+  padding: 4rem 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 5;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.demoSection {
+  margin-bottom: 3rem;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.demoSection h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #00d4ff;
+}
+
+.demoSection p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  opacity: 0.9;
+  color: #ffffff;
+}
+
+/* Keyframe Animations */
+@keyframes gradientFlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes waveFlow1 {
+  0%, 100% {
+    transform: translateX(-50%) rotate(0deg) scaleY(1);
+  }
+  25% {
+    transform: translateX(-48%) rotate(1deg) scaleY(1.1);
+  }
+  50% {
+    transform: translateX(-52%) rotate(-0.5deg) scaleY(0.9);
+  }
+  75% {
+    transform: translateX(-49%) rotate(0.5deg) scaleY(1.05);
+  }
+}
+
+@keyframes waveFlow2 {
+  0%, 100% {
+    transform: translateX(-50%) rotate(0deg) scaleY(1);
+  }
+  33% {
+    transform: translateX(-51%) rotate(-1deg) scaleY(1.15);
+  }
+  66% {
+    transform: translateX(-49%) rotate(0.8deg) scaleY(0.85);
+  }
+}
+
+@keyframes waveFlow3 {
+  0%, 100% {
+    transform: translateX(-50%) rotate(0deg) scaleY(1);
+  }
+  20% {
+    transform: translateX(-48%) rotate(0.5deg) scaleY(0.95);
+  }
+  40% {
+    transform: translateX(-52%) rotate(-0.8deg) scaleY(1.2);
+  }
+  60% {
+    transform: translateX(-50%) rotate(0.3deg) scaleY(0.9);
+  }
+  80% {
+    transform: translateX(-49%) rotate(-0.3deg) scaleY(1.1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.7;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.05);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+  
+  .liquidText {
+    letter-spacing: 0.05em;
+  }
+  
+  .liquidSubtitle {
+    letter-spacing: 0.02em;
+  }
+  
+  .textOutline {
+    -webkit-text-stroke: 2px #ffffff;
+    text-stroke: 2px #ffffff;
+  }
+  
+  .liquidSubtitle .textOutline {
+    -webkit-text-stroke: 1px #ffffff;
+    text-stroke: 1px #ffffff;
+  }
+  
+  .liquidWave {
+    height: 40px;
+  }
+  
+  .wave2 {
+    height: 30px;
+  }
+  
+  .wave3 {
+    height: 50px;
+  }
+  
+  .spacerContent {
+    padding: 2rem 1rem;
+    margin: 1rem;
+  }
+  
+  .demoSection {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .liquidText {
+    font-size: clamp(3rem, 8vw, 8rem);
+  }
+  
+  .liquidSubtitle {
+    font-size: clamp(1rem, 3vw, 2rem);
+  }
+  
+  .container:hover {
+    transform: none; /* Disable hover effects on mobile */
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .liquidContent,
+  .liquidWave,
+  .scrollIndicator,
+  .indicatorArrow,
+  .container {
+    animation: none;
+  }
+  
+  .liquidFill {
+    clip-path: polygon(0 50%, 100% 50%, 100% 100%, 0 100%);
+  }
+  
+  .liquidContent {
+    background: #00d4ff;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .container:hover {
+    transform: none;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .textOutline {
+    -webkit-text-stroke: 3px #000000;
+    text-stroke: 3px #000000;
+  }
+  
+  .liquidContent {
+    background: #ffffff;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .liquidWave {
+    background: #ffffff;
+  }
+  
+  .scrollIndicator {
+    color: #000000;
+  }
+}
+
+/* Focus styles for accessibility */
+.container:focus-visible {
+  outline: 2px solid #00d4ff;
+  outline-offset: 4px;
+}
+
+/* Loading state */
+.loading {
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.loaded {
+  opacity: 1;
+}

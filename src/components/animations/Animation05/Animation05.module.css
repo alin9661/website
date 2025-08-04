@@ -1,0 +1,235 @@
+/* Animation 05: Neon Glow Text Effect */
+
+.container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Courier New', monospace;
+  background: #0a0a0a;
+  color: var(--text-color, #ffffff);
+  cursor: default;
+}
+
+.content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.textContainer {
+  text-align: center;
+  position: relative;
+}
+
+.neonText {
+  font-size: clamp(3rem, 8vw, 8rem);
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  position: relative;
+  color: var(--text-color, #ffffff);
+  text-transform: uppercase;
+  will-change: filter, text-shadow;
+  transition: all 0.3s ease;
+  
+  /* Base neon glow */
+  text-shadow: 
+    0 0 5px var(--neon-primary, #00ffff),
+    0 0 10px var(--neon-primary, #00ffff),
+    0 0 20px var(--neon-primary, #00ffff),
+    0 0 40px var(--neon-primary, #00ffff);
+  
+  /* Pulsing animation */
+  animation: neonPulse var(--pulse-speed, 2s) ease-in-out infinite alternate;
+}
+
+.neonText::before {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--neon-secondary, #ff006f);
+  z-index: -1;
+  
+  /* Offset glow for depth */
+  text-shadow: 
+    0 0 5px var(--neon-secondary, #ff006f),
+    0 0 10px var(--neon-secondary, #ff006f),
+    0 0 20px var(--neon-secondary, #ff006f);
+  
+  /* Slight flicker effect */
+  animation: 
+    neonFlicker var(--flicker-speed, 0.1s) linear infinite,
+    neonPulse calc(var(--pulse-speed, 2s) * 1.2) ease-in-out infinite alternate;
+}
+
+.neonSubtitle {
+  font-size: clamp(1rem, 3vw, 2rem);
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  margin-top: 2rem;
+  color: var(--neon-accent, #ffff00);
+  position: relative;
+  
+  text-shadow: 
+    0 0 3px var(--neon-accent, #ffff00),
+    0 0 6px var(--neon-accent, #ffff00),
+    0 0 12px var(--neon-accent, #ffff00);
+  
+  animation: neonPulse calc(var(--pulse-speed, 2s) * 1.5) ease-in-out infinite alternate;
+}
+
+.neonSubtitle::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    var(--neon-accent, #ffff00), 
+    transparent
+  );
+  box-shadow: 0 0 10px var(--neon-accent, #ffff00);
+  animation: neonPulse calc(var(--pulse-speed, 2s) * 2) ease-in-out infinite alternate;
+}
+
+/* Keyframe animations */
+@keyframes neonPulse {
+  0% {
+    filter: brightness(1) saturate(1);
+    text-shadow: 
+      0 0 5px currentColor,
+      0 0 10px currentColor,
+      0 0 20px currentColor,
+      0 0 40px currentColor;
+  }
+  100% {
+    filter: brightness(1.3) saturate(1.2);
+    text-shadow: 
+      0 0 8px currentColor,
+      0 0 16px currentColor,
+      0 0 32px currentColor,
+      0 0 64px currentColor,
+      0 0 80px currentColor;
+  }
+}
+
+@keyframes neonFlicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% {
+    opacity: 1;
+  }
+  20%, 24%, 55% {
+    opacity: 0.9;
+  }
+}
+
+/* Interactive hover effects */
+.neonText:hover {
+  animation-duration: calc(var(--pulse-speed, 2s) * 0.5);
+  cursor: default;
+}
+
+.neonText:hover::before {
+  animation-duration: calc(var(--flicker-speed, 0.1s) * 0.5);
+}
+
+/* Click to restart styles */
+.clickable {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.clickable:hover {
+  transform: scale(1.02);
+}
+
+.clickable:active {
+  transform: scale(0.98);
+}
+
+/* Flicker effect classes */
+.flickering {
+  animation: neonFlicker 0.05s linear infinite !important;
+}
+
+.glowing {
+  filter: brightness(1.5) saturate(1.4) !important;
+}
+
+/* Color cycling classes */
+.colorShift {
+  transition: 
+    text-shadow 0.5s ease,
+    color 0.5s ease,
+    filter 0.5s ease;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .content {
+    padding: 1rem;
+  }
+  
+  .neonText {
+    letter-spacing: 0.1em;
+  }
+  
+  .neonSubtitle {
+    margin-top: 1rem;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .neonText,
+  .neonText::before,
+  .neonSubtitle,
+  .neonSubtitle::after {
+    animation: none !important;
+  }
+  
+  .neonText {
+    text-shadow: 
+      0 0 5px var(--neon-primary, #00ffff),
+      0 0 10px var(--neon-primary, #00ffff);
+  }
+  
+  .neonSubtitle {
+    text-shadow: 
+      0 0 3px var(--neon-accent, #ffff00);
+  }
+  
+  .clickable:hover {
+    transform: none;
+  }
+  
+  .clickable:active {
+    transform: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .neonText {
+    color: #ffffff;
+    text-shadow: 
+      0 0 5px #ffffff,
+      0 0 10px #ffffff;
+  }
+  
+  .neonSubtitle {
+    color: #ffffff;
+    text-shadow: 
+      0 0 3px #ffffff;
+  }
+}

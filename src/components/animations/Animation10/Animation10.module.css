@@ -1,0 +1,545 @@
+/* Animation 10: Particle Dissolve with Dynamic Gradient */
+
+/* CSS Custom Properties moved to container */
+
+/* Main Container */
+.container {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  font-family: 'Inter', 'Arial', sans-serif;
+  cursor: crosshair;
+  
+  /* CSS Custom Properties */
+  --dissolve-duration: 2s;
+  --reform-duration: 1.5s;
+  --particle-size: 2px;
+  --text-color: #ffffff;
+  --particle-color: #4fc3f7;
+  --dissolution-easing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  
+  color: var(--text-color);
+}
+
+.container:focus {
+  outline: 2px solid rgba(79, 195, 247, 0.5);
+  outline-offset: 4px;
+}
+
+/* Particle Canvas */
+.particleCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.9;
+  will-change: transform;
+}
+
+/* Content Container */
+.content {
+  position: relative;
+  z-index: 10;
+  padding: 2rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4rem;
+}
+
+/* Hero Section */
+.heroSection {
+  text-align: center;
+  margin: 4rem 0 6rem 0;
+  max-width: 800px;
+}
+
+.heroSection h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 900;
+  margin: 0 0 1rem 0;
+  background: linear-gradient(135deg, #4fc3f7, #29b6f6, #03a9f4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  letter-spacing: 0.05em;
+}
+
+.heroSection p {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 300;
+  opacity: 0.9;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+/* Content Sections */
+.contentSection {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin: 4rem 0;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.examplesSection {
+  text-align: center;
+  margin: 6rem 0;
+  max-width: 1000px;
+  width: 100%;
+}
+
+/* Text Blocks */
+:global(.text-block) {
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  will-change: transform, opacity;
+}
+
+:global(.text-block:hover) {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+:global(.text-block h2) {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 0 0 1rem 0;
+  color: var(--particle-color);
+}
+
+:global(.text-block p) {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+  opacity: 0.8;
+}
+
+/* Example Text */
+:global(.example-text) {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  margin: 2rem 0;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 300% 300%;
+  animation: gradientFlow 4s ease-in-out infinite;
+}
+
+/* Dissolve Text Base Styling */
+:global(.dissolve-text) {
+  position: relative;
+  display: inline-block;
+  will-change: opacity, transform;
+  transition: all var(--dissolve-duration) var(--dissolution-easing);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Dissolution States */
+:global(.dissolve-text.dissolving) {
+  opacity: 0;
+  transform: scale(1.1);
+  pointer-events: none;
+}
+
+:global(.dissolve-text.dissolved) {
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+}
+
+:global(.dissolve-text.reforming) {
+  opacity: 0.5;
+  transform: scale(1.05);
+  animation: textReform var(--reform-duration) ease-out forwards;
+}
+
+:global(.dissolve-text.reformed) {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/* Particle Effect Classes */
+:global(.dissolve-text.particle-source) {
+  position: relative;
+  overflow: visible;
+}
+
+:global(.dissolve-text.particle-source::before) {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, 
+    transparent 25%, 
+    rgba(79, 195, 247, 0.2) 50%, 
+    transparent 75%);
+  background-size: 20px 20px;
+  animation: particleShimmer 0.5s ease-in-out;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Controls Section */
+.controlsSection {
+  margin: 6rem 0;
+  text-align: center;
+  max-width: 800px;
+  width: 100%;
+}
+
+.controlsSection h3 {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  margin: 0 0 2rem 0;
+  color: var(--particle-color);
+}
+
+.controlGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.controlButton {
+  padding: 1rem 1.5rem;
+  background: rgba(79, 195, 247, 0.2);
+  border: 2px solid var(--particle-color);
+  color: var(--text-color);
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  position: relative;
+  overflow: hidden;
+}
+
+.controlButton:hover:not(:disabled) {
+  background: rgba(79, 195, 247, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(79, 195, 247, 0.3);
+}
+
+.controlButton:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(79, 195, 247, 0.4);
+}
+
+.controlButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.controlButton::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+.controlButton:hover:not(:disabled)::before {
+  width: 100%;
+  height: 100%;
+}
+
+/* Slider Container */
+.sliderContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 400px;
+  margin: 2rem auto 0;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.sliderContainer label {
+  font-weight: 600;
+  color: var(--particle-color);
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  outline: none;
+  transition: background 0.3s ease;
+  cursor: pointer;
+}
+
+.slider:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--particle-color);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(79, 195, 247, 0.4);
+}
+
+.slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--particle-color);
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+/* Performance Monitor */
+.performanceMonitor {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 100;
+  display: flex;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  color: #00ff00;
+  backdrop-filter: blur(10px);
+}
+
+.performanceMonitor span {
+  white-space: nowrap;
+}
+
+/* Static Text for Reduced Motion */
+.staticText {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 700;
+  margin: 2rem 0;
+  text-align: center;
+  color: var(--particle-color);
+  opacity: 0.9;
+}
+
+/* Keyframe Animations */
+@keyframes textReform {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) rotate(5deg);
+    filter: blur(2px);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1) rotate(-2deg);
+    filter: blur(1px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: blur(0px);
+  }
+}
+
+@keyframes particleShimmer {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes gradientFlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  :root {
+    --dissolve-duration: 1.5s;
+    --reform-duration: 1s;
+    --particle-size: 1.5px;
+  }
+  
+  .content {
+    padding: 1rem;
+    gap: 2rem;
+  }
+  
+  .contentSection {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 3rem 0;
+  }
+  
+  :global(.text-block) {
+    padding: 1.5rem;
+  }
+  
+  .controlGrid {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+  
+  .sliderContainer {
+    padding: 1.5rem;
+  }
+  
+  .performanceMonitor {
+    position: relative;
+    top: auto;
+    right: auto;
+    margin-top: 2rem;
+    justify-content: center;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  :global(.dissolve-text) {
+    transition: opacity 0.3s ease;
+  }
+  
+  :global(.dissolve-text.dissolving),
+  :global(.dissolve-text.dissolved) {
+    opacity: 0.3;
+    transform: none;
+  }
+  
+  :global(.dissolve-text.reforming),
+  :global(.dissolve-text.reformed) {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  
+  :global(.example-text) {
+    animation: none;
+    background: var(--particle-color);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .controlButton:hover,
+  :global(.text-block:hover) {
+    transform: none;
+  }
+  
+  .container {
+    cursor: default;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  :root {
+    --text-color: #ffffff;
+    --particle-color: #ffff00;
+  }
+  
+  :global(.text-block),
+  .sliderContainer {
+    background: rgba(0, 0, 0, 0.8);
+    border-color: #ffffff;
+  }
+  
+  .controlButton {
+    background: rgba(0, 0, 0, 0.8);
+    border-color: #ffff00;
+  }
+  
+  .slider {
+    background: #ffffff;
+  }
+}
+
+/* Print Styles */
+@media print {
+  :global(.dissolve-text) {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    color: #000000 !important;
+  }
+  
+  .particleCanvas,
+  .performanceMonitor {
+    display: none;
+  }
+  
+  .controlGrid,
+  .sliderContainer {
+    display: none;
+  }
+  
+  .heroSection h1,
+  :global(.example-text) {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    background: none !important;
+    filter: none !important;
+  }
+  
+  .container {
+    cursor: default;
+  }
+}

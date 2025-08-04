@@ -1,0 +1,366 @@
+/* Animation 07: Bouncing Characters Text Effect */
+
+.container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  cursor: pointer;
+  font-family: 'Arial', sans-serif;
+  
+  /* CSS Custom Properties */
+  --text-color: #ffffff;
+  --text-shadow: #2c3e50;
+  --bounce-height: -20px;
+  --bounce-duration: 2s;
+  --stochastic-delay: 0s;
+  
+  color: var(--text-color);
+}
+
+.content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.textContainer {
+  text-align: center;
+  position: relative;
+  max-width: 90%;
+}
+
+/* Bouncing Text Styles */
+.bouncingText {
+  font-size: clamp(3rem, 8vw, 8rem);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  margin-bottom: 2rem;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.bouncingSubtitle {
+  font-size: clamp(1.2rem, 3vw, 2.5rem);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  opacity: 0.9;
+  margin: 2rem 0 0 0;
+}
+
+/* Individual Character Styles */
+.char {
+  display: inline-block;
+  position: relative;
+  color: var(--text-color);
+  text-shadow: 
+    2px 2px 4px var(--text-shadow),
+    0 0 10px rgba(255, 255, 255, 0.3);
+  will-change: transform;
+  transition: 
+    transform 0.3s ease,
+    color 0.3s ease,
+    text-shadow 0.3s ease;
+  cursor: pointer;
+  outline: none;
+}
+
+.char:focus {
+  outline: 2px solid #ffd700;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.space {
+  display: inline-block;
+  width: 0.3em;
+}
+
+/* Subtitle specific styles */
+.subtitleChar {
+  font-size: 0.8em;
+  text-shadow: 
+    1px 1px 2px var(--text-shadow),
+    0 0 5px rgba(255, 255, 255, 0.2);
+}
+
+/* Bouncing Animation Classes */
+.bounce1 {
+  animation: bounce1 var(--bounce-duration) ease-in-out infinite;
+  animation-delay: calc(var(--stochastic-delay) + 0.1s);
+}
+
+.bounce2 {
+  animation: bounce2 calc(var(--bounce-duration) * 1.2) ease-in-out infinite;
+  animation-delay: calc(var(--stochastic-delay) + 0.3s);
+}
+
+.bounce3 {
+  animation: bounce3 calc(var(--bounce-duration) * 0.8) ease-in-out infinite;
+  animation-delay: calc(var(--stochastic-delay) + 0.5s);
+}
+
+.bounce4 {
+  animation: bounce4 calc(var(--bounce-duration) * 1.1) ease-in-out infinite;
+  animation-delay: calc(var(--stochastic-delay) + 0.2s);
+}
+
+.bounce5 {
+  animation: bounce5 calc(var(--bounce-duration) * 0.9) ease-in-out infinite;
+  animation-delay: calc(var(--stochastic-delay) + 0.7s);
+}
+
+/* Keyframe Animations - Different bounce patterns */
+@keyframes bounce1 {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-15px) rotate(2deg) scale(1.05);
+  }
+  50% {
+    transform: translateY(-25px) rotate(0deg) scale(1.1);
+  }
+  75% {
+    transform: translateY(-10px) rotate(-1deg) scale(1.02);
+  }
+}
+
+@keyframes bounce2 {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  30% {
+    transform: translateY(-20px) rotate(-2deg) scale(1.08);
+  }
+  60% {
+    transform: translateY(-35px) rotate(1deg) scale(1.15);
+  }
+  80% {
+    transform: translateY(-8px) rotate(0deg) scale(1.03);
+  }
+}
+
+@keyframes bounce3 {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  20% {
+    transform: translateY(-12px) rotate(1deg) scale(1.04);
+  }
+  40% {
+    transform: translateY(-18px) rotate(-1deg) scale(1.08);
+  }
+  70% {
+    transform: translateY(-5px) rotate(0deg) scale(1.02);
+  }
+}
+
+@keyframes bounce4 {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  15% {
+    transform: translateY(-10px) rotate(1.5deg) scale(1.06);
+  }
+  35% {
+    transform: translateY(-28px) rotate(-0.5deg) scale(1.12);
+  }
+  55% {
+    transform: translateY(-15px) rotate(1deg) scale(1.04);
+  }
+  85% {
+    transform: translateY(-3px) rotate(0deg) scale(1.01);
+  }
+}
+
+@keyframes bounce5 {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  40% {
+    transform: translateY(-22px) rotate(-1.5deg) scale(1.07);
+  }
+  70% {
+    transform: translateY(-30px) rotate(0.5deg) scale(1.13);
+  }
+  90% {
+    transform: translateY(-6px) rotate(0deg) scale(1.02);
+  }
+}
+
+/* Interactive bounce on click */
+.clicked {
+  animation: clickBounce 0.6s ease-out !important;
+}
+
+@keyframes clickBounce {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(-40px) scale(1.2);
+  }
+  60% {
+    transform: translateY(-20px) scale(1.1);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Subtitle specific bounce durations */
+.bouncingSubtitle .bounce1 {
+  animation-duration: calc(var(--bounce-duration) * 1.5);
+}
+
+.bouncingSubtitle .bounce2 {
+  animation-duration: calc(var(--bounce-duration) * 1.8);
+}
+
+.bouncingSubtitle .bounce3 {
+  animation-duration: calc(var(--bounce-duration) * 1.3);
+}
+
+.bouncingSubtitle .bounce4 {
+  animation-duration: calc(var(--bounce-duration) * 1.6);
+}
+
+.bouncingSubtitle .bounce5 {
+  animation-duration: calc(var(--bounce-duration) * 1.4);
+}
+
+/* Time of day and weather support */
+.dawn {
+  --text-color: #ff6b9d;
+  --text-shadow: #8e44ad;
+}
+
+.day {
+  --text-color: #ffffff;
+  --text-shadow: #2c3e50;
+}
+
+.sunset {
+  --text-color: #ffd700;
+  --text-shadow: #e74c3c;
+}
+
+.night {
+  --text-color: #e2e8f0;
+  --text-shadow: #1a202c;
+}
+
+.rain .char {
+  filter: blur(1px);
+  animation-duration: calc(var(--bounce-duration) * 0.8);
+}
+
+.snow .char {
+  animation-duration: calc(var(--bounce-duration) * 1.5);
+}
+
+.mist .char {
+  opacity: 0.8;
+  filter: blur(0.5px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .bouncingText {
+    letter-spacing: 0.05em;
+  }
+  
+  .bouncingSubtitle {
+    letter-spacing: 0.02em;
+  }
+  
+  .char {
+    text-shadow: 
+      1px 1px 2px var(--text-shadow),
+      0 0 5px rgba(255, 255, 255, 0.2);
+  }
+  
+  /* Reduce bounce height on mobile */
+  @keyframes bounce1 {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    50% { transform: translateY(-15px) rotate(0deg) scale(1.05); }
+  }
+  
+  @keyframes bounce2 {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    50% { transform: translateY(-18px) rotate(0deg) scale(1.08); }
+  }
+  
+  @keyframes bounce3 {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    50% { transform: translateY(-12px) rotate(0deg) scale(1.04); }
+  }
+  
+  @keyframes bounce4 {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    50% { transform: translateY(-16px) rotate(0deg) scale(1.06); }
+  }
+  
+  @keyframes bounce5 {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    50% { transform: translateY(-14px) rotate(0deg) scale(1.05); }
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .char {
+    animation: none !important;
+  }
+  
+  .char:hover {
+    transform: scale(1.1);
+    transition: transform 0.3s ease;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  :root {
+    --text-color: #ffffff;
+    --text-shadow: #000000;
+  }
+  
+  .char {
+    text-shadow: 2px 2px 0px #000000;
+  }
+}
+
+/* Loading state */
+.container:not([data-loaded="true"]) .char {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Performance optimizations */
+.char {
+  backface-visibility: hidden;
+  perspective: 1000;
+  transform-style: preserve-3d;
+}
+
+/* Dark mode adjustments */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text-color: #f7fafc;
+    --text-shadow: #1a202c;
+  }
+}
+
+/* Light mode adjustments */
+@media (prefers-color-scheme: light) {
+  :root {
+    --text-color: #2d3748;
+    --text-shadow: #e2e8f0;
+  }
+}

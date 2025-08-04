@@ -1,0 +1,133 @@
+/* Mountain Background Styles */
+
+.backgroundContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #87ceeb 100%);
+}
+
+.mountainSvg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 120%;
+  height: 80%;
+  will-change: transform;
+}
+
+/* Mountain Layer Styles */
+.mountainLayer {
+  will-change: transform, opacity;
+}
+
+.mountainBack {
+  opacity: 0.6;
+}
+
+.mountainMid {
+  opacity: 0.8;
+}
+
+.mountainFront {
+  opacity: 1;
+}
+
+/* Fog Layer Styles */
+.fogLayer {
+  will-change: transform, opacity;
+}
+
+.fog1 {
+  opacity: 0.6;
+}
+
+.fog2 {
+  opacity: 0.4;
+}
+
+/* Weather Effects */
+.weatherEffect {
+  pointer-events: none;
+}
+
+/* Atmospheric overlay */
+.atmosphericOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    ellipse at center top,
+    transparent 40%,
+    rgba(30, 60, 114, 0.2) 70%,
+    rgba(30, 60, 114, 0.4) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .mountainSvg {
+    width: 150%;
+    height: 70%;
+  }
+  
+  .fogLayer {
+    opacity: 0.7;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .mountainLayer,
+  .fogLayer {
+    animation: none;
+  }
+  
+  .mountainSvg {
+    transform: none;
+  }
+  
+  .fogLayer {
+    opacity: 0.3;
+  }
+}
+
+/* High Performance Mode for older devices */
+@media (max-device-width: 768px) and (max-device-height: 1024px) {
+  .mountainLayer {
+    will-change: auto;
+  }
+  
+  .fogLayer ellipse {
+    filter: none;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .backgroundContainer {
+    display: none;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .backgroundContainer {
+    background: linear-gradient(135deg, #0f1419 0%, #1a2332 50%, #2d3748 100%);
+  }
+}
+
+/* Light mode adjustments */
+@media (prefers-color-scheme: light) {
+  .backgroundContainer {
+    background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e0 50%, #a0aec0 100%);
+  }
+}
