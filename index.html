@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation 02: 3D Flip with Layered Illustration</title>
+    <meta name="description" content="Interactive 3D card-flip text animation with multi-layer SVG illustration background">
+    
+    <!-- Animation Styles -->
+    <link rel="stylesheet" href="animation.css">
+    <link rel="stylesheet" href="background.css">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="config.json" as="fetch" crossorigin="anonymous">
+</head>
+<body>
+    <!-- Main Animation Container -->
+    <div class="animation-container">
+        <!-- 3D Perspective Wrapper -->
+        <div class="perspective-wrapper">
+            <!-- Text Animation Section -->
+            <section class="text-animation-section" aria-label="3D Flip Text Animation">
+                <!-- Main Heading -->
+                <div class="flip-text-container">
+                    <h1 class="flip-text" data-text="CREATIVE">
+                        <span class="text-layer front">CREATIVE</span>
+                        <span class="text-layer back">DEVELOPER</span>
+                    </h1>
+                </div>
+                
+                <!-- Secondary Text -->
+                <div class="flip-text-container secondary">
+                    <h2 class="flip-text" data-text="PORTFOLIO">
+                        <span class="text-layer front">PORTFOLIO</span>
+                        <span class="text-layer back">SHOWCASE</span>
+                    </h2>
+                </div>
+                
+                <!-- Subtitle -->
+                <div class="flip-text-container tertiary">
+                    <p class="flip-text subtitle" data-text="Interactive">
+                        <span class="text-layer front">Interactive</span>
+                        <span class="text-layer back">Experience</span>
+                    </p>
+                </div>
+            </section>
+            
+            <!-- Click to Restart -->
+            <button class="restart-btn" aria-label="Restart animation">
+                Click to restart
+            </button>
+        </div>
+        
+        <!-- Background Illustration Container -->
+        <div class="background-container">
+            <!-- SVG Layered Illustration -->
+            <svg class="background-svg" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+                <!-- Background Layer (Slowest) -->
+                <g class="layer layer-background" data-speed="0.2">
+                    <circle cx="1600" cy="200" r="150" fill="rgba(74, 144, 226, 0.3)"/>
+                    <circle cx="300" cy="800" r="200" fill="rgba(155, 89, 182, 0.2)"/>
+                    <polygon points="1400,900 1600,700 1800,900" fill="rgba(26, 188, 156, 0.25)"/>
+                </g>
+                
+                <!-- Mid-ground Layer (Medium speed) -->
+                <g class="layer layer-midground" data-speed="0.5">
+                    <rect x="100" y="300" width="200" height="200" rx="20" fill="rgba(231, 76, 60, 0.4)"/>
+                    <circle cx="1200" cy="600" r="100" fill="rgba(241, 196, 15, 0.4)"/>
+                    <polygon points="1500,300 1650,150 1800,300 1650,450" fill="rgba(142, 68, 173, 0.35)"/>
+                </g>
+                
+                <!-- Foreground Layer (Fastest) -->
+                <g class="layer layer-foreground" data-speed="0.8">
+                    <circle cx="200" cy="200" r="80" fill="rgba(52, 152, 219, 0.6)"/>
+                    <rect x="1400" y="400" width="150" height="150" rx="15" fill="rgba(46, 204, 113, 0.5)"/>
+                    <polygon points="800,100 900,250 700,250" fill="rgba(230, 126, 34, 0.55)"/>
+                </g>
+                
+                <!-- Accent Elements -->
+                <g class="layer layer-accents" data-speed="1.2">
+                    <circle cx="960" cy="540" r="30" fill="rgba(231, 76, 60, 0.7)"/>
+                    <circle cx="600" cy="400" r="25" fill="rgba(155, 89, 182, 0.6)"/>
+                    <circle cx="1300" cy="700" r="35" fill="rgba(52, 152, 219, 0.8)"/>
+                </g>
+            </svg>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="animation.js"></script>
+    <script src="background.js"></script>
+    
+    <!-- Accessibility: Provide alternative for users who prefer reduced motion -->
+    <noscript>
+        <style>
+            .flip-text .text-layer.back { display: none; }
+            .flip-text .text-layer.front { transform: none !important; }
+            .layer { transform: none !important; }
+        </style>
+    </noscript>
+</body>
+</html>

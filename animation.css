@@ -1,0 +1,314 @@
+/* Animation 02: 3D Flip Text Effects */
+
+/* CSS Custom Properties for Dynamic Control */
+:root {
+    --flip-duration: 0.8s;
+    --flip-delay-base: 0.3s;
+    --flip-easing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --perspective-distance: 1000px;
+    --text-color-primary: #2c3e50;
+    --text-color-secondary: #3498db;
+    --text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Main Animation Container */
+.animation-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 3D Perspective Setup */
+.perspective-wrapper {
+    perspective: var(--perspective-distance);
+    perspective-origin: center center;
+    position: relative;
+    z-index: 10;
+}
+
+/* Text Animation Section */
+.text-animation-section {
+    text-align: center;
+    transform-style: preserve-3d;
+}
+
+/* Flip Text Container */
+.flip-text-container {
+    position: relative;
+    margin: clamp(1rem, 4vw, 2rem) 0;
+    transform-style: preserve-3d;
+}
+
+.flip-text-container.secondary {
+    animation-delay: calc(var(--flip-delay-base) * 2);
+}
+
+.flip-text-container.tertiary {
+    animation-delay: calc(var(--flip-delay-base) * 3);
+}
+
+/* 3D Flip Text Base */
+.flip-text {
+    position: relative;
+    display: inline-block;
+    font-weight: 800;
+    letter-spacing: clamp(0.1em, 2vw, 0.2em);
+    transform-style: preserve-3d;
+    will-change: transform;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+/* Typography Scaling */
+.flip-text:not(.subtitle) {
+    font-size: clamp(2rem, 8vw, 6rem);
+    line-height: 1.1;
+}
+
+.flip-text.subtitle {
+    font-size: clamp(1rem, 4vw, 2rem);
+    font-weight: 400;
+    letter-spacing: 0.1em;
+}
+
+/* Hover Effect */
+.flip-text:hover {
+    transform: rotateY(10deg) rotateX(5deg) scale(1.02);
+}
+
+/* Text Layers (Front and Back) */
+.text-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+    text-shadow: var(--text-shadow);
+    transition: all var(--flip-duration) var(--flip-easing);
+}
+
+/* Front Layer */
+.text-layer.front {
+    color: var(--text-color-primary);
+    transform: rotateY(0deg);
+    z-index: 2;
+}
+
+/* Back Layer */
+.text-layer.back {
+    color: var(--text-color-secondary);
+    transform: rotateY(180deg);
+    z-index: 1;
+}
+
+/* Flip Animation Keyframes */
+@keyframes flipIn {
+    0% {
+        transform: rotateY(-90deg) scale(0.8);
+        opacity: 0;
+    }
+    50% {
+        transform: rotateY(0deg) scale(1.05);
+        opacity: 1;
+    }
+    100% {
+        transform: rotateY(0deg) scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes flipToBack {
+    0% {
+        transform: rotateY(0deg);
+    }
+    100% {
+        transform: rotateY(180deg);
+    }
+}
+
+@keyframes flipToFront {
+    0% {
+        transform: rotateY(180deg);
+    }
+    100% {
+        transform: rotateY(0deg);
+    }
+}
+
+/* Animation States */
+.flip-text.flipping .text-layer.front {
+    animation: flipToBack var(--flip-duration) var(--flip-easing) forwards;
+}
+
+.flip-text.flipping .text-layer.back {
+    animation: flipToFront var(--flip-duration) var(--flip-easing) forwards;
+}
+
+.flip-text.initial-load {
+    animation: flipIn 1s var(--flip-easing) forwards;
+}
+
+/* Staggered Animation Delays */
+.flip-text-container:nth-child(1) .flip-text {
+    animation-delay: 0s;
+}
+
+.flip-text-container:nth-child(2) .flip-text {
+    animation-delay: var(--flip-delay-base);
+}
+
+.flip-text-container:nth-child(3) .flip-text {
+    animation-delay: calc(var(--flip-delay-base) * 2);
+}
+
+/* Restart Button */
+.restart-btn {
+    position: absolute;
+    bottom: -4rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.8rem 1.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 25px;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.restart-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+    transform: translateX(-50%) translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.restart-btn:active {
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    :root {
+        --perspective-distance: 800px;
+        --flip-duration: 0.6s;
+    }
+    
+    .flip-text {
+        font-size: clamp(1.5rem, 10vw, 4rem) !important;
+    }
+    
+    .flip-text.subtitle {
+        font-size: clamp(0.8rem, 5vw, 1.5rem) !important;
+    }
+    
+    .restart-btn {
+        bottom: -3rem;
+        padding: 0.6rem 1.2rem;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .flip-text-container {
+        margin: 0.5rem 0;
+    }
+    
+    .text-layer {
+        text-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --flip-duration: 0.3s;
+        --flip-delay-base: 0.1s;
+    }
+    
+    .flip-text {
+        transform: none !important;
+    }
+    
+    .text-layer {
+        transition: opacity 0.3s ease;
+    }
+    
+    .flip-text.flipping .text-layer.front {
+        animation: none;
+        opacity: 0;
+    }
+    
+    .flip-text.flipping .text-layer.back {
+        animation: none;
+        opacity: 1;
+        transform: rotateY(0deg);
+    }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    :root {
+        --text-color-primary: #000;
+        --text-color-secondary: #0066cc;
+        --text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+    }
+    
+    .restart-btn {
+        background: rgba(0, 0, 0, 0.8);
+        border-color: white;
+        color: white;
+    }
+}
+
+/* Performance Optimizations */
+.flip-text,
+.text-layer {
+    will-change: transform;
+}
+
+/* GPU Acceleration for smooth animations */
+.flip-text {
+    transform: translateZ(0);
+}
+
+.text-layer {
+    transform: translateZ(0);
+}
+
+/* Loading State */
+.flip-text.loading {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.flip-text.loaded {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.6s ease;
+}

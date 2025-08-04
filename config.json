@@ -1,0 +1,66 @@
+{
+  "animation": {
+    "name": "3D Flip Text",
+    "type": "text-transformation",
+    "flipDuration": 800,
+    "staggerDelay": 300,
+    "autoStart": true,
+    "clickToRestart": true,
+    "cycleInterval": 4000,
+    "easing": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+    "perspectiveDistance": 1000,
+    "textPairs": [
+      {
+        "front": "CREATIVE",
+        "back": "DEVELOPER"
+      },
+      {
+        "front": "PORTFOLIO",
+        "back": "SHOWCASE"
+      },
+      {
+        "front": "Interactive",
+        "back": "Experience"
+      }
+    ]
+  },
+  "background": {
+    "name": "Layered Illustration",
+    "type": "svg-parallax",
+    "parallaxIntensity": 0.3,
+    "mouseParallax": true,
+    "scrollParallax": true,
+    "autoGenerate": false,
+    "shapeCount": 20,
+    "layerSpeeds": {
+      "background": 0.2,
+      "midground": 0.5,
+      "foreground": 0.8,
+      "accents": 1.2
+    },
+    "colorPalette": [
+      "rgba(74, 144, 226, 0.3)",
+      "rgba(155, 89, 182, 0.3)",
+      "rgba(26, 188, 156, 0.3)",
+      "rgba(231, 76, 60, 0.3)",
+      "rgba(241, 196, 15, 0.3)",
+      "rgba(230, 126, 34, 0.3)",
+      "rgba(46, 204, 113, 0.3)",
+      "rgba(52, 152, 219, 0.3)"
+    ]
+  },
+  "performance": {
+    "useWillChange": true,
+    "enableGPU": true,
+    "reduceMotionSupport": true,
+    "mobileOptimizations": true,
+    "throttleScrollEvents": true,
+    "maxFPS": 60
+  },
+  "metadata": {
+    "created": "2025-08-01",
+    "version": "1.0.0",
+    "description": "3D card-flip text animation with multi-layer SVG illustration background",
+    "tags": ["3d-animation", "svg-background", "parallax", "flip", "layered", "interactive"]
+  }
+}
