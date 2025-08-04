@@ -1,0 +1,107 @@
+/* Animation 01: Scrambled Text Decode */
+
+.animation-container {
+    position: relative;
+    z-index: 10;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.text-container {
+    max-width: 800px;
+    padding: 2rem;
+}
+
+.scrambled-text {
+    font-family: 'Courier New', monospace;
+    font-size: clamp(2rem, 8vw, 4rem);
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    margin-bottom: 1rem;
+    letter-spacing: 0.1em;
+    position: relative;
+    overflow: hidden;
+}
+
+.scrambled-subtitle {
+    font-family: 'Arial', sans-serif;
+    font-size: clamp(1rem, 4vw, 1.5rem);
+    color: #cccccc;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: fadeInDelay 1s ease-in-out 2s forwards;
+}
+
+.char {
+    display: inline-block;
+    transition: all 0.1s ease;
+    position: relative;
+}
+
+.char.scrambling {
+    animation: scramble 0.05s linear infinite;
+}
+
+.char.decoded {
+    animation: decode 0.3s ease-out forwards;
+}
+
+@keyframes scramble {
+    0%, 100% { transform: translateY(0); }
+    25% { transform: translateY(-2px) rotateZ(1deg); }
+    75% { transform: translateY(2px) rotateZ(-1deg); }
+}
+
+@keyframes decode {
+    0% {
+        opacity: 0.5;
+        transform: scale(1.2) rotateZ(5deg);
+        text-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.1) rotateZ(0deg);
+        text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotateZ(0deg);
+        text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    }
+}
+
+@keyframes fadeInDelay {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .text-container {
+        padding: 1rem;
+    }
+    
+    .scrambled-text {
+        letter-spacing: 0.05em;
+    }
+}
+
+/* Performance optimizations */
+.char {
+    will-change: transform, opacity;
+}
+
+.scrambled-text {
+    will-change: transform;
+}

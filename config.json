@@ -1,0 +1,43 @@
+{
+  "animation": {
+    "name": "Scrambled Text Decode",
+    "type": "text-transformation",
+    "scrambleChars": "!@#$%^&*()[]{}|;:,.<>?~`",
+    "scrambleDuration": 2000,
+    "decodeDelay": 100,
+    "charDecodeTime": 300,
+    "autoStart": true,
+    "clickToRestart": true
+  },
+  "background": {
+    "name": "Video Parallax",
+    "type": "video-parallax",
+    "videoSources": [
+      "./assets/background-video.mp4",
+      "./assets/background-video.webm"
+    ],
+    "parallaxIntensity": 0.3,
+    "throttleDelay": 16,
+    "fallbackGradient": {
+      "colors": ["#1a1a2e", "#16213e", "#0f3460"],
+      "direction": "45deg"
+    }
+  },
+  "content": {
+    "title": "Welcome to My Portfolio",
+    "subtitle": "Full Stack Developer & Creative Technologist",
+    "theme": "cyberpunk"
+  },
+  "performance": {
+    "useWillChange": true,
+    "enableGrain": true,
+    "reduceMotionSupport": true,
+    "mobileOptimizations": true
+  },
+  "metadata": {
+    "created": "2025-08-01",
+    "version": "1.0.0",
+    "description": "Scrambled text that decodes with subtle video parallax background",
+    "tags": ["text-animation", "video-background", "parallax", "decode", "cyberpunk"]
+  }
+}

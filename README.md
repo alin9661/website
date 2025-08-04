@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Animation 01: Scrambled Text Decode with Video Parallax
 
-## Getting Started
+## Overview
+This animation features text that appears scrambled with random characters, then smoothly decodes to reveal the actual content. The background uses a subtle video parallax effect that responds to scroll movement.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### Text Animation
+- **Scrambling Effect**: Text initially shows random characters from a configurable character set
+- **Sequential Decode**: Characters decode one by one with smooth transitions
+- **Click to Restart**: Animation can be restarted by clicking anywhere on the page
+- **Responsive Design**: Text scales appropriately across different screen sizes
+
+### Video Parallax Background
+- **Multiple Format Support**: Supports both MP4 and WebM video formats
+- **Parallax Movement**: Video subtly shifts position based on scroll
+- **Fallback Gradient**: Animated gradient background if video fails to load
+- **Performance Optimized**: Uses requestAnimationFrame and throttled scroll events
+
+## Technical Implementation
+
+### CSS Features
+- Custom properties for dynamic scroll offset
+- Hardware-accelerated transforms with `will-change`
+- Responsive typography using `clamp()`
+- Support for reduced motion preferences
+- Mobile-optimized performance
+
+### JavaScript Features
+- Class-based architecture for easy extension
+- Configuration-driven behavior
+- Performance optimizations with throttling
+- Visibility API for resource management
+- Error handling with graceful fallbacks
+
+## Configuration Options
+
+### Animation Settings
+```json
+{
+  "scrambleChars": "!@#$%^&*()[]{}|;:,.<>?~`",
+  "scrambleDuration": 2000,
+  "decodeDelay": 100,
+  "charDecodeTime": 300
+}
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Background Settings
+```json
+{
+  "videoSources": ["./assets/video.mp4", "./assets/video.webm"],
+  "parallaxIntensity": 0.3,
+  "throttleDelay": 16
+}
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Browser Support
+- Modern browsers with ES6+ support
+- Graceful degradation for older browsers
+- Mobile-friendly with touch optimizations
+- Accessibility features for reduced motion
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Performance Considerations
+- Uses CSS transforms for smooth animations
+- Throttled scroll events for 60fps performance
+- Video pauses when tab is not visible
+- Reduced animation complexity on mobile devices
 
-## Learn More
+## Usage
+1. Ensure video assets are placed in `./assets/` directory
+2. Customize text content in `index.html`
+3. Adjust animation parameters in `config.json`
+4. Open `index.html` in a modern web browser
 
-To learn more about Next.js, take a look at the following resources:
+## File Structure
+```
+animation-01-scrambled-decode-video-parallax/
+├── index.html          # Main demo page
+├── animation.css       # Text animation styles
+├── animation.js        # Text animation logic
+├── background.css      # Video parallax styles
+├── background.js       # Video parallax controller
+├── config.json         # Configuration parameters
+└── README.md          # This documentation
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Customization
+- Modify character set in config for different scramble effects
+- Adjust timing parameters for faster/slower animations
+- Change video sources for different background themes
+- Update CSS custom properties for different visual styles
