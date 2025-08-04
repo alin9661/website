@@ -1,8 +1,23 @@
 @import "tailwindcss";
 
 :root {
+  /* Base colors */
   --background: #ffffff;
   --foreground: #171717;
+  
+  /* Gradient colors */
+  --gradient-start: #f8fafc;
+  --gradient-middle: #f1f5f9;
+  --gradient-end: #e2e8f0;
+  
+  /* Accent gradients */
+  --accent-gradient-start: #3b82f6;
+  --accent-gradient-end: #8b5cf6;
+  
+  /* Surface colors */
+  --surface-primary: rgba(255, 255, 255, 0.8);
+  --surface-secondary: rgba(248, 250, 252, 0.6);
+  --surface-blur: 12px;
 }
 
 @theme inline {
@@ -14,14 +29,132 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    /* --background: #0a0a0a; */
-    --background: #66FFFF;
+    /* Dark theme colors */
+    --background: #0a0a0a;
     --foreground: #ededed;
+    
+    /* Dark gradient colors */
+    --gradient-start: #0f172a;
+    --gradient-middle: #1e293b;
+    --gradient-end: #334155;
+    
+    /* Dark accent gradients */
+    --accent-gradient-start: #3b82f6;
+    --accent-gradient-end: #8b5cf6;
+    
+    /* Dark surface colors */
+    --surface-primary: rgba(30, 41, 59, 0.8);
+    --surface-secondary: rgba(51, 65, 85, 0.6);
   }
 }
 
+/* Base body styles with gradient background */
 body {
-  background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Main gradient background */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    var(--gradient-start) 0%,
+    var(--gradient-middle) 50%,
+    var(--gradient-end) 100%);
+  z-index: -2;
+}
+
+/* Mesh gradient overlay */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(at 20% 80%, var(--accent-gradient-start) 0px, transparent 50%),
+    radial-gradient(at 80% 20%, var(--accent-gradient-end) 0px, transparent 50%),
+    radial-gradient(at 40% 40%, var(--gradient-middle) 0px, transparent 50%);
+  opacity: 0.3;
+  z-index: -1;
+  animation: meshAnimation 20s ease-in-out infinite;
+}
+
+/* Animated gradient movement */
+@keyframes meshAnimation {
+  0%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(-20px, -20px) rotate(1deg);
+  }
+  66% {
+    transform: translate(20px, -10px) rotate(-1deg);
+  }
+}
+
+/* Noise texture for depth */
+.noise-texture {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.03;
+  z-index: -1;
+  pointer-events: none;
+  background-image: 
+    repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255,255,255,.1) 2px, rgba(255,255,255,.1) 4px);
+}
+
+/* Glass morphism utilities */
+.glass {
+  background: var(--surface-primary);
+  backdrop-filter: blur(var(--surface-blur));
+  -webkit-backdrop-filter: blur(var(--surface-blur));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-secondary {
+  background: var(--surface-secondary);
+  backdrop-filter: blur(calc(var(--surface-blur) / 2));
+  -webkit-backdrop-filter: blur(calc(var(--surface-blur) / 2));
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-gradient-start), var(--accent-gradient-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Section backgrounds */
+.section-alt {
+  position: relative;
+  background: linear-gradient(180deg, transparent, var(--surface-secondary), transparent);
+}
+
+/* Floating elements animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.float-animation {
+  animation: float 6s ease-in-out infinite;
 }
