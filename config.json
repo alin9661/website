@@ -1,0 +1,71 @@
+{
+  "animation": {
+    "name": "Neon Glow Pulse",
+    "type": "text-glow",
+    "glowColors": ["#00ffff", "#ff006f", "#ffff00", "#00ff00", "#ff4500"],
+    "pulseSpeed": 2000,
+    "flickerChance": 0.05,
+    "intensityRange": [0.8, 1.4],
+    "colorChangeInterval": 8000,
+    "glowSpread": [5, 10, 20, 40, 80],
+    "autoStart": true,
+    "clickToRestart": true
+  },
+  "background": {
+    "name": "Isometric Cityscape",
+    "type": "isometric-3d",
+    "buildingCount": 8,
+    "parallaxIntensity": 0.3,
+    "scrollThrottle": 16,
+    "buildingMovementSpeed": 0.5,
+    "colorShiftSpeed": 0.002,
+    "depthLayers": 3,
+    "mouseParallax": true,
+    "buildingColors": {
+      "primary": "#1a1a2e",
+      "secondary": "#16213e",
+      "accent": "#0f3460",
+      "glow": "#00ffff",
+      "windows": "#ffff00"
+    }
+  },
+  "content": {
+    "title": "NEON DREAMS",
+    "subtitle": "Cyberpunk Developer Portfolio",
+    "theme": "cyberpunk-cityscape"
+  },
+  "performance": {
+    "useWillChange": true,
+    "enableMouseParallax": true,
+    "enableColorShift": true,
+    "reduceMotionSupport": true,
+    "mobileOptimizations": true,
+    "hardwareAcceleration": true
+  },
+  "responsive": {
+    "mobileGlowReduction": 0.7,
+    "mobileParallaxReduction": 0.5,
+    "mobileFlickerReduction": 0.5,
+    "tabletBreakpoint": 768,
+    "mobileBreakpoint": 480
+  },
+  "accessibility": {
+    "respectReducedMotion": true,
+    "highContrastSupport": true,
+    "keyboardNavigation": true,
+    "focusIndicators": true
+  },
+  "metadata": {
+    "created": "2025-08-02",
+    "version": "1.0.0",
+    "description": "Pulsing neon glow text with 3D isometric cityscape background that slides at different rates",
+    "tags": ["neon", "glow", "isometric", "cityscape", "3d", "parallax", "cyberpunk"],
+    "technologies": ["CSS Text Shadow", "Glow Effects", "Isometric CSS", "Transform3D", "JavaScript Classes"],
+    "browserSupport": {
+      "chrome": "60+",
+      "firefox": "55+",
+      "safari": "12+",
+      "edge": "79+"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation 05: Neon Glow with Isometric Cityscape</title>
+    <link rel="stylesheet" href="animation.css">
+    <link rel="stylesheet" href="background.css">
+</head>
+<body>
+    <div class="background-container">
+        <div class="cityscape">
+            <div class="building building-1"></div>
+            <div class="building building-2"></div>
+            <div class="building building-3"></div>
+            <div class="building building-4"></div>
+            <div class="building building-5"></div>
+            <div class="building building-6"></div>
+            <div class="building building-7"></div>
+            <div class="building building-8"></div>
+        </div>
+    </div>
+
+    <main class="content">
+        <div class="text-container">
+            <h1 class="neon-text" data-text="NEON DREAMS">NEON DREAMS</h1>
+            <p class="neon-subtitle" data-text="Cyberpunk Developer Portfolio">Cyberpunk Developer Portfolio</p>
+        </div>
+    </main>
+
+    <script src="animation.js"></script>
+    <script src="background.js"></script>
+    <script>
+        // Initialize animations when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            const neonAnimation = new NeonGlowAnimation();
+            const cityscape = new IsometricCityscape();
+            
+            neonAnimation.init();
+            cityscape.init();
+        });
+    </script>
+</body>
+</html>

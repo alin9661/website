@@ -1,0 +1,233 @@
+/* Animation 05: Isometric Cityscape Background */
+
+:root {
+    --building-primary: #1a1a2e;
+    --building-secondary: #16213e;
+    --building-accent: #0f3460;
+    --building-glow: #00ffff;
+    --building-windows: #ffff00;
+    --parallax-offset: 0px;
+}
+
+.background-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0f3460 100%);
+}
+
+.cityscape {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) translateY(var(--parallax-offset));
+    width: 150%;
+    height: 60%;
+    perspective: 1000px;
+    will-change: transform;
+}
+
+/* Building base styles */
+.building {
+    position: absolute;
+    bottom: 0;
+    background: linear-gradient(135deg, var(--building-primary), var(--building-secondary));
+    border: 1px solid var(--building-glow);
+    box-shadow: 
+        0 0 20px rgba(0, 255, 255, 0.2),
+        inset 0 0 20px rgba(0, 255, 255, 0.1);
+    
+    /* Isometric transform */
+    transform-origin: bottom center;
+    transform-style: preserve-3d;
+    will-change: transform;
+    
+    /* Window pattern overlay */
+    background-image: 
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 20px,
+            rgba(255, 255, 0, 0.1) 20px,
+            rgba(255, 255, 0, 0.1) 22px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 15px,
+            rgba(255, 255, 0, 0.1) 15px,
+            rgba(255, 255, 0, 0.1) 17px
+        );
+}
+
+.building::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        45deg,
+        rgba(0, 255, 255, 0.05) 0%,
+        transparent 50%,
+        rgba(255, 255, 0, 0.05) 100%
+    );
+    pointer-events: none;
+}
+
+/* Individual building styles and animations */
+.building-1 {
+    width: 80px;
+    height: 200px;
+    left: 10%;
+    transform: rotateX(60deg) rotateY(-15deg) translateZ(20px);
+    animation: buildingFloat 4s ease-in-out infinite, buildingSlide 8s linear infinite;
+    animation-delay: 0s;
+}
+
+.building-2 {
+    width: 60px;
+    height: 150px;
+    left: 20%;
+    transform: rotateX(60deg) rotateY(-10deg) translateZ(15px);
+    animation: buildingFloat 3.5s ease-in-out infinite, buildingSlide 7s linear infinite;
+    animation-delay: -0.5s;
+}
+
+.building-3 {
+    width: 100px;
+    height: 250px;
+    left: 35%;
+    transform: rotateX(60deg) rotateY(-5deg) translateZ(25px);
+    animation: buildingFloat 4.5s ease-in-out infinite, buildingSlide 9s linear infinite;
+    animation-delay: -1s;
+}
+
+.building-4 {
+    width: 70px;
+    height: 180px;
+    left: 50%;
+    transform: rotateX(60deg) rotateY(0deg) translateZ(18px);
+    animation: buildingFloat 3.8s ease-in-out infinite, buildingSlide 6.5s linear infinite;
+    animation-delay: -1.5s;
+}
+
+.building-5 {
+    width: 90px;
+    height: 220px;
+    left: 65%;
+    transform: rotateX(60deg) rotateY(5deg) translateZ(22px);
+    animation: buildingFloat 4.2s ease-in-out infinite, buildingSlide 8.5s linear infinite;
+    animation-delay: -2s;
+}
+
+.building-6 {
+    width: 50px;
+    height: 120px;
+    left: 75%;
+    transform: rotateX(60deg) rotateY(10deg) translateZ(12px);
+    animation: buildingFloat 3.2s ease-in-out infinite, buildingSlide 7.2s linear infinite;
+    animation-delay: -2.5s;
+}
+
+.building-7 {
+    width: 110px;
+    height: 280px;
+    left: 85%;
+    transform: rotateX(60deg) rotateY(15deg) translateZ(28px);
+    animation: buildingFloat 5s ease-in-out infinite, buildingSlide 9.5s linear infinite;
+    animation-delay: -3s;
+}
+
+.building-8 {
+    width: 65px;
+    height: 160px;
+    left: 95%;
+    transform: rotateX(60deg) rotateY(20deg) translateZ(16px);
+    animation: buildingFloat 3.6s ease-in-out infinite, buildingSlide 6.8s linear infinite;
+    animation-delay: -3.5s;
+}
+
+/* Keyframe animations */
+@keyframes buildingFloat {
+    0%, 100% {
+        transform: rotateX(60deg) rotateY(var(--rotate-y, 0deg)) translateZ(var(--translate-z, 0px)) translateY(0px);
+    }
+    50% {
+        transform: rotateX(60deg) rotateY(var(--rotate-y, 0deg)) translateZ(var(--translate-z, 0px)) translateY(-10px);
+    }
+}
+
+@keyframes buildingSlide {
+    0% {
+        filter: brightness(0.8) hue-rotate(0deg);
+    }
+    25% {
+        filter: brightness(1) hue-rotate(90deg);
+    }
+    50% {
+        filter: brightness(1.2) hue-rotate(180deg);
+    }
+    75% {
+        filter: brightness(1) hue-rotate(270deg);
+    }
+    100% {
+        filter: brightness(0.8) hue-rotate(360deg);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .cityscape {
+        width: 200%;
+        height: 50%;
+    }
+    
+    .building {
+        transform-origin: bottom center;
+    }
+    
+    .building-1 { width: 60px; height: 150px; }
+    .building-2 { width: 45px; height: 112px; }
+    .building-3 { width: 75px; height: 188px; }
+    .building-4 { width: 52px; height: 135px; }
+    .building-5 { width: 68px; height: 165px; }
+    .building-6 { width: 38px; height: 90px; }
+    .building-7 { width: 82px; height: 210px; }
+    .building-8 { width: 49px; height: 120px; }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .building {
+        animation: none;
+    }
+    
+    .cityscape {
+        transform: translateX(-50%);
+    }
+}
+
+/* Performance optimizations */
+@media (hover: hover) {
+    .building:hover {
+        filter: brightness(1.3) saturate(1.2);
+        transition: filter 0.3s ease;
+    }
+}
+
+/* High performance mode for mobile */
+@media (max-device-width: 768px) {
+    .building {
+        will-change: auto;
+    }
+    
+    .building::before {
+        display: none;
+    }
+}
