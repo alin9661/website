@@ -1,0 +1,566 @@
+/* Animation 09: Comic Panel Background */
+
+/* CSS Custom Properties */
+.backgroundContainer {
+  --comic-primary: #ff6b35;
+  --comic-secondary: #4ecdc4;
+  --comic-accent: #ffe66d;
+  --comic-dark: #2c3e50;
+  --comic-light: #ecf0f1;
+  --panel-border: #34495e;
+  --speech-bubble: #ffffff;
+}
+
+/* Background Container */
+.backgroundContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+  background: linear-gradient(45deg, 
+    #1a1a2e 0%, 
+    #16213e 25%, 
+    #0f3460 50%, 
+    #16213e 75%, 
+    #1a1a2e 100%);
+}
+
+/* Comic Strip Container */
+.comicStrip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 500%;
+  height: 100%;
+  display: flex;
+  will-change: transform;
+  transform: translateX(var(--strip-offset, 0px));
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Individual Comic Panels */
+.comicPanel {
+  width: 20%;
+  height: 100%;
+  position: relative;
+  background: var(--comic-light);
+  border-right: 8px solid var(--panel-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.comicPanel:last-child {
+  border-right: none;
+}
+
+/* Panel Content */
+.panelContent {
+  position: relative;
+  width: 80%;
+  height: 80%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+/* Panel Borders and Effects */
+.panelBorder {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 18px;
+  bottom: 10px;
+  border: 4px solid var(--panel-border);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+/* Panel-Specific Backgrounds */
+.panel1 {
+  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+}
+
+.panel2 {
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+}
+
+.panel3 {
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+.panel4 {
+  background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
+}
+
+.panel5 {
+  background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+}
+
+/* Speech Bubbles */
+.speechBubble {
+  background: var(--speech-bubble);
+  color: var(--comic-dark);
+  padding: 1rem 1.5rem;
+  border-radius: 20px;
+  border: 3px solid var(--comic-dark);
+  font-weight: bold;
+  font-size: clamp(0.9rem, 2vw, 1.2rem);
+  text-align: center;
+  position: relative;
+  max-width: 200px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  animation: bubbleBounce 2s ease-in-out infinite;
+}
+
+/* Speech Bubble Tails */
+.speechBubble::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.bubbleTop::after {
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-bottom: 15px solid var(--comic-dark);
+}
+
+.bubbleBottom::after {
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-top: 15px solid var(--comic-dark);
+}
+
+.bubbleLeft::after {
+  left: -15px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-top: 15px solid transparent;
+  border-bottom: 15px solid transparent;
+  border-right: 15px solid var(--comic-dark);
+}
+
+.bubbleRight::after {
+  right: -15px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-top: 15px solid transparent;
+  border-bottom: 15px solid transparent;
+  border-left: 15px solid var(--comic-dark);
+}
+
+.bubbleCenter::after {
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-top: 15px solid var(--comic-dark);
+}
+
+/* Character Silhouettes */
+.character {
+  width: 120px;
+  height: 150px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  margin: 1rem 0;
+  position: relative;
+  animation: characterIdle 3s ease-in-out infinite;
+}
+
+.characterHero {
+  background: linear-gradient(135deg, var(--comic-primary), #e74c3c);
+  box-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+}
+
+.characterVillain {
+  background: linear-gradient(135deg, #8e44ad, #2c3e50);
+  box-shadow: 0 0 20px rgba(142, 68, 173, 0.5);
+  transform: scaleX(-1);
+}
+
+.characterSidekick {
+  background: linear-gradient(135deg, var(--comic-secondary), #3498db);
+  box-shadow: 0 0 20px rgba(78, 205, 196, 0.5);
+  width: 100px;
+  height: 130px;
+}
+
+.characterMentor {
+  background: linear-gradient(135deg, var(--comic-accent), #f39c12);
+  box-shadow: 0 0 20px rgba(255, 230, 109, 0.5);
+  width: 140px;
+  height: 160px;
+}
+
+.characterTeam {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  box-shadow: 0 0 20px rgba(46, 204, 113, 0.5);
+  width: 160px;
+  height: 140px;
+  border-radius: 20px;
+}
+
+/* Panel Effects */
+.panelEffects {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Effect: Burst */
+.effectBurst {
+  position: absolute;
+  top: 20%;
+  right: 20%;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle, var(--comic-accent) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: burstEffect 2s ease-in-out infinite;
+}
+
+.effectBurst::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  background: 
+    linear-gradient(0deg, transparent 45%, var(--comic-accent) 50%, transparent 55%),
+    linear-gradient(45deg, transparent 45%, var(--comic-accent) 50%, transparent 55%),
+    linear-gradient(90deg, transparent 45%, var(--comic-accent) 50%, transparent 55%),
+    linear-gradient(135deg, transparent 45%, var(--comic-accent) 50%, transparent 55%);
+  animation: burstRotate 3s linear infinite;
+}
+
+/* Effect: Lightning */
+.effectLightning {
+  position: absolute;
+  top: 15%;
+  left: 70%;
+  width: 4px;
+  height: 40px;
+  background: var(--comic-accent);
+  transform: rotate(15deg);
+  animation: lightningFlash 1.5s ease-in-out infinite;
+}
+
+.effectLightning::before,
+.effectLightning::after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  background: var(--comic-accent);
+}
+
+.effectLightning::before {
+  height: 30px;
+  top: 25px;
+  left: 8px;
+  transform: rotate(-30deg);
+}
+
+.effectLightning::after {
+  height: 20px;
+  top: 45px;
+  left: -6px;
+  transform: rotate(20deg);
+}
+
+/* Effect: Speed Lines */
+.effectSpeedLines {
+  position: absolute;
+  top: 30%;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--comic-dark) 0px,
+    var(--comic-dark) 20px,
+    transparent 20px,
+    transparent 40px
+  );
+  animation: speedLines 1s linear infinite;
+}
+
+.effectSpeedLines::before,
+.effectSpeedLines::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: inherit;
+}
+
+.effectSpeedLines::before {
+  top: 10px;
+  animation: speedLines 1s linear infinite reverse;
+}
+
+.effectSpeedLines::after {
+  top: -10px;
+  animation: speedLines 1.2s linear infinite;
+}
+
+/* Effect: Sparkle */
+.effectSparkle {
+  position: absolute;
+  top: 25%;
+  right: 25%;
+  width: 20px;
+  height: 20px;
+  animation: sparkleGlow 2s ease-in-out infinite;
+}
+
+.effectSparkle::before,
+.effectSparkle::after {
+  content: '';
+  position: absolute;
+  background: var(--comic-accent);
+}
+
+.effectSparkle::before {
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  animation: sparkleRotate 3s linear infinite;
+}
+
+.effectSparkle::after {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  animation: sparkleRotate 3s linear infinite;
+}
+
+/* Effect: Celebration */
+.effectCelebration {
+  position: absolute;
+  top: 20%;
+  left: 20%;
+  right: 20%;
+  bottom: 20%;
+  background: radial-gradient(
+    circle at 30% 40%,
+    var(--comic-accent) 2px,
+    transparent 2px
+  ),
+  radial-gradient(
+    circle at 70% 60%,
+    var(--comic-secondary) 3px,
+    transparent 3px
+  ),
+  radial-gradient(
+    circle at 50% 30%,
+    var(--comic-primary) 2px,
+    transparent 2px
+  );
+  background-size: 40px 40px, 60px 60px, 50px 50px;
+  animation: celebrationFloat 4s ease-in-out infinite;
+}
+
+/* Keyframe Animations */
+@keyframes bubbleBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.05); }
+}
+
+@keyframes characterIdle {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+
+@keyframes burstEffect {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes burstRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes lightningFlash {
+  0%, 80%, 100% { opacity: 0; }
+  10%, 70% { opacity: 1; }
+}
+
+@keyframes speedLines {
+  0% { transform: translateX(-40px); }
+  100% { transform: translateX(40px); }
+}
+
+@keyframes sparkleGlow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+@keyframes sparkleRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes celebrationFloat {
+  0%, 100% { 
+    background-position: 0 0, 0 0, 0 0;
+    opacity: 0.8;
+  }
+  50% { 
+    background-position: 20px -20px, -30px 30px, 15px -15px;
+    opacity: 1;
+  }
+}
+
+/* Scroll-based Panel Animation */
+.panel1Active { --strip-offset: 0%; }
+.panel2Active { --strip-offset: -20%; }
+.panel3Active { --strip-offset: -40%; }
+.panel4Active { --strip-offset: -60%; }
+.panel5Active { --strip-offset: -80%; }
+
+/* Panel Highlights */
+.comicPanel.active {
+  transform: scale(1.02);
+  z-index: 3;
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+}
+
+.active .panelBorder {
+  border-color: var(--comic-accent);
+  box-shadow: 0 0 20px rgba(255, 230, 109, 0.5);
+  animation: panelGlow 2s ease-in-out infinite;
+}
+
+@keyframes panelGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 230, 109, 0.5); }
+  50% { box-shadow: 0 0 30px rgba(255, 230, 109, 0.8); }
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+  .speechBubble {
+    padding: 0.8rem 1rem;
+    font-size: 0.8rem;
+    max-width: 150px;
+  }
+  
+  .character {
+    width: 80px;
+    height: 100px;
+  }
+  
+  .characterSidekick {
+    width: 70px;
+    height: 90px;
+  }
+  
+  .characterMentor {
+    width: 90px;
+    height: 110px;
+  }
+  
+  .characterTeam {
+    width: 100px;
+    height: 90px;
+  }
+  
+  .effectBurst {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .panelBorder {
+    border-width: 2px;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .comicStrip {
+    transition: none;
+  }
+  
+  .speechBubble,
+  .character,
+  .effectBurst,
+  .effectLightning,
+  .effectSpeedLines,
+  .effectSparkle,
+  .effectCelebration,
+  .panelBorder {
+    animation: none;
+  }
+  
+  .active .panelBorder {
+    animation: none;
+    box-shadow: 0 0 20px rgba(255, 230, 109, 0.5);
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .speechBubble {
+    background: #ffffff;
+    color: #000000;
+    border-color: #000000;
+  }
+  
+  .panelBorder {
+    border-color: #000000;
+  }
+  
+  .active .panelBorder {
+    border-color: #ffff00;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .backgroundContainer {
+    position: static;
+    height: auto;
+  }
+  
+  .comicStrip {
+    width: 100%;
+    flex-direction: column;
+    transform: none;
+  }
+  
+  .comicPanel {
+    width: 100%;
+    height: 200px;
+    border-right: none;
+    border-bottom: 2px solid #000000;
+    break-inside: avoid;
+  }
+  
+  .panelEffects {
+    display: none;
+  }
+}

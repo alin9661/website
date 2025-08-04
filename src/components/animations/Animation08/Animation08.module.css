@@ -1,0 +1,350 @@
+/* Animation 08: Slide Up Text Effects CSS Module */
+
+/* CSS Custom Properties moved to container */
+
+/* Main Animation Container */
+.animationContainer {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #0f172a;
+  
+  /* CSS Custom Properties */
+  --slide-distance: 60px;
+  --slide-duration: 0.8s;
+  --slide-easing: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --text-color: #ffffff;
+  --text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Content Container Styling */
+.contentContainer {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-color);
+  font-family: 'Arial', sans-serif;
+}
+
+/* Base Slide-Up Text Styling */
+.slideUpText {
+  opacity: 0;
+  transform: translateY(var(--slide-distance));
+  will-change: transform, opacity;
+  transition: all var(--slide-duration) var(--slide-easing);
+  text-shadow: var(--text-shadow);
+}
+
+/* Activated State */
+.slideUpText:global(.slide-up-active) {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero Section Styling */
+.heroSection {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.mainTitle {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  margin: 0;
+  background: linear-gradient(135deg, #4fc3f7, #29b6f6, #03a9f4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.subtitle {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  margin: 1rem 0 0 0;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Content Sections */
+.contentSection {
+  margin: 3rem 0;
+  max-width: 800px;
+  width: 100%;
+}
+
+.textLine {
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  line-height: 1.6;
+  margin: 1rem 0;
+  text-align: center;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* Interactive Section */
+.interactiveSection {
+  margin: 4rem 0;
+  text-align: center;
+  max-width: 600px;
+}
+
+.interactionPrompt {
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  color: #4fc3f7;
+  margin-bottom: 2rem;
+  font-style: italic;
+}
+
+.featureList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.featureItem {
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.featureItem:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Footer Section */
+.footerSection {
+  margin-top: 6rem;
+  text-align: center;
+}
+
+.credits {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-style: italic;
+}
+
+/* Enhanced Animation Variants */
+.slideUpFast {
+  --slide-duration: 0.5s;
+  --slide-distance: 40px;
+}
+
+.slideUpSlow {
+  --slide-duration: 1.2s;
+  --slide-distance: 80px;
+}
+
+.slideUpBounce {
+  --slide-easing: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Hover Effects for Interactive Elements */
+.slideUpText.interactive:hover {
+  transform: translateY(-5px);
+  text-shadow: 0 5px 15px rgba(79, 195, 247, 0.4);
+}
+
+/* Focus States for Accessibility */
+.slideUpText:focus {
+  outline: 2px solid #4fc3f7;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Performance Optimizations */
+.slideUpText {
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+  :root {
+    --slide-distance: 40px;
+    --slide-duration: 0.6s;
+  }
+  
+  .contentContainer {
+    padding: 1rem;
+  }
+  
+  .contentSection {
+    margin: 2rem 0;
+  }
+  
+  .textLine {
+    margin: 0.8rem 0;
+  }
+  
+  .featureList {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+  
+  .heroSection {
+    margin-bottom: 3rem;
+  }
+}
+
+/* Tablet Optimizations */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .featureList {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .slideUpText {
+    --slide-distance: 0px;
+    --slide-duration: 0.3s;
+    --slide-easing: linear;
+  }
+  
+  .slideUpText {
+    opacity: 0.8;
+  }
+  
+  .slideUpText:global(.slide-up-active) {
+    opacity: 1;
+    transform: none;
+  }
+  
+  .featureItem:hover {
+    transform: none;
+  }
+  
+  .slideUpText.interactive:hover {
+    transform: none;
+  }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  .slideUpText {
+    --text-color: #ffffff;
+    --text-shadow: 2px 2px 4px #000000;
+  }
+  
+  .mainTitle {
+    -webkit-text-fill-color: #ffffff;
+    background: none;
+    filter: none;
+  }
+  
+  .featureItem {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid #ffffff;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .slideUpText {
+    opacity: 1 !important;
+    transform: none !important;
+    color: #000000 !important;
+    text-shadow: none !important;
+  }
+  
+  .mainTitle {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    background: none !important;
+    filter: none !important;
+  }
+}
+
+/* Staggered Animation Delays using data attributes */
+.slideUpText[data-delay="0"] {
+  transition-delay: 0ms;
+}
+
+.slideUpText[data-delay="100"] {
+  transition-delay: 100ms;
+}
+
+.slideUpText[data-delay="120"] {
+  transition-delay: 120ms;
+}
+
+.slideUpText[data-delay="150"] {
+  transition-delay: 150ms;
+}
+
+.slideUpText[data-delay="200"] {
+  transition-delay: 200ms;
+}
+
+.slideUpText[data-delay="240"] {
+  transition-delay: 240ms;
+}
+
+.slideUpText[data-delay="300"] {
+  transition-delay: 300ms;
+}
+
+.slideUpText[data-delay="360"] {
+  transition-delay: 360ms;
+}
+
+.slideUpText[data-delay="450"] {
+  transition-delay: 450ms;
+}
+
+/* Dark mode adjustments */
+@media (prefers-color-scheme: dark) {
+  .animationContainer {
+    background: #0f172a;
+  }
+  
+  .contentContainer {
+    color: #f8fafc;
+  }
+  
+  .featureItem {
+    background: rgba(148, 163, 184, 0.1);
+    border-color: rgba(148, 163, 184, 0.2);
+  }
+}
+
+/* Light mode adjustments */
+@media (prefers-color-scheme: light) {
+  .animationContainer {
+    background: #f1f5f9;
+  }
+  
+  .contentContainer {
+    color: #1e293b;
+  }
+  
+  .slideUpText {
+    --text-color: #1e293b;
+    --text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+  
+  .mainTitle {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7, #0369a1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .featureItem {
+    background: rgba(59, 130, 246, 0.1);
+    border-color: rgba(59, 130, 246, 0.2);
+  }
+}

@@ -1,0 +1,332 @@
+/* Animation 02: Layered Illustration Background Styles */
+
+/* CSS Custom Properties for Background */
+.backgroundContainer {
+  --parallax-base-speed: 0.5;
+  --layer-transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  --background-blur: 20px;
+  --layer-opacity-hover: 0.9;
+  
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* SVG Background Base */
+.backgroundSvg {
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  top: -10%;
+  left: -10%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Layer Groups with Parallax */
+.layer {
+  transition: var(--layer-transition);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* Background Layer (Slowest) */
+.layerBackground {
+  transform: translateZ(-300px) scale(1.3);
+  filter: blur(2px);
+  opacity: 0.7;
+}
+
+/* Mid-ground Layer (Medium Speed) */
+.layerMidground {
+  transform: translateZ(-150px) scale(1.15);
+  filter: blur(1px);
+  opacity: 0.8;
+}
+
+/* Foreground Layer (Faster) */
+.layerForeground {
+  transform: translateZ(-50px) scale(1.05);
+  filter: blur(0.5px);
+  opacity: 0.85;
+}
+
+/* Accent Elements (Fastest) */
+.layerAccents {
+  transform: translateZ(0px) scale(1);
+  filter: blur(0px);
+  opacity: 0.9;
+}
+
+/* Shape Animations */
+.layer circle,
+.layer rect,
+.layer polygon {
+  transition: all 0.6s ease;
+  transform-origin: center center;
+}
+
+/* Floating Animation for Elements */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+  75% {
+    transform: translateY(5px) rotate(-1deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(5px) rotate(-1deg);
+  }
+  75% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+/* Apply floating animations to shapes */
+.layerBackground circle:nth-child(1) {
+  animation: float 8s ease-in-out infinite;
+}
+
+.layerBackground circle:nth-child(2) {
+  animation: floatReverse 10s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.layerBackground polygon {
+  animation: float 12s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+.layerMidground rect {
+  animation: floatReverse 9s ease-in-out infinite;
+}
+
+.layerMidground circle {
+  animation: float 11s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+
+.layerMidground polygon {
+  animation: floatReverse 7s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+.layerForeground circle {
+  animation: float 6s ease-in-out infinite;
+}
+
+.layerForeground rect {
+  animation: floatReverse 8s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+.layerForeground polygon {
+  animation: float 10s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+/* Accent elements with faster animation */
+.layerAccents circle:nth-child(1) {
+  animation: float 4s ease-in-out infinite;
+}
+
+.layerAccents circle:nth-child(2) {
+  animation: floatReverse 5s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+.layerAccents circle:nth-child(3) {
+  animation: float 4.5s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+/* Rotation animations for variety */
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rotateReverse {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+/* Apply rotation to some elements */
+.layerMidground rect {
+  animation: floatReverse 9s ease-in-out infinite, rotate 20s linear infinite;
+}
+
+.layerForeground rect {
+  animation: floatReverse 8s ease-in-out infinite, rotateReverse 25s linear infinite;
+}
+
+/* Pulse animation for accent elements */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+.layerAccents circle {
+  animation: pulse 3s ease-in-out infinite;
+}
+
+/* Interactive parallax styles (applied via JS) */
+.backgroundSvg[data-mouse-parallax="true"] {
+  transition: transform 0.1s ease-out;
+}
+
+/* Shape hover effects (when pointer events enabled) */
+.backgroundContainer.interactive {
+  pointer-events: auto;
+}
+
+.backgroundContainer.interactive .layer circle:hover,
+.backgroundContainer.interactive .layer rect:hover,
+.backgroundContainer.interactive .layer polygon:hover {
+  opacity: var(--layer-opacity-hover);
+  transform: scale(1.1);
+  filter: brightness(1.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .backgroundSvg {
+    width: 140%;
+    height: 140%;
+    top: -20%;
+    left: -20%;
+  }
+  
+  /* Reduce animation complexity on mobile */
+  .layerBackground,
+  .layerMidground {
+    filter: blur(1px);
+  }
+  
+  .layerForeground {
+    filter: blur(0.5px);
+  }
+  
+  /* Simplify animations */
+  @keyframes floatMobile {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+  
+  .layer circle,
+  .layer rect,
+  .layer polygon {
+    animation: floatMobile 8s ease-in-out infinite !important;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Further reduce complexity for low-end mobile */
+  .layerBackground {
+    display: none;
+  }
+  
+  .layer circle,
+  .layer rect,
+  .layer polygon {
+    animation: none !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .layer circle,
+  .layer rect,
+  .layer polygon {
+    animation: none !important;
+  }
+  
+  .layer {
+    transition: none !important;
+  }
+  
+  .backgroundSvg {
+    transition: none !important;
+  }
+}
+
+/* Dark mode adjustments */
+@media (prefers-color-scheme: dark) {
+  .layer {
+    filter: brightness(0.8);
+  }
+  
+  .layerAccents {
+    filter: brightness(0.6);
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .backgroundContainer {
+    opacity: 0.3;
+  }
+  
+  .layer {
+    filter: contrast(2);
+  }
+}
+
+/* Print styles */
+@media print {
+  .backgroundContainer {
+    display: none;
+  }
+}
+
+/* Loading state */
+.backgroundSvg.loading {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.backgroundSvg.loaded {
+  opacity: 1;
+  transform: scale(1);
+  transition: all 1s ease-out;
+}
+
+/* GPU optimization */
+.layer,
+.layer * {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
