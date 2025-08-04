@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation 10: Particle Dissolve with Color Gradient</title>
+    <link rel="stylesheet" href="animation.css">
+    <link rel="stylesheet" href="background.css">
+</head>
+<body>
+    <!-- Dynamic Color Gradient Background -->
+    <div class="background-container">
+        <div class="gradient-canvas" id="gradient-canvas"></div>
+        <div class="gradient-overlay">
+            <div class="color-wave wave-1"></div>
+            <div class="color-wave wave-2"></div>
+            <div class="color-wave wave-3"></div>
+        </div>
+    </div>
+
+    <!-- Particle System Canvas -->
+    <canvas id="particle-canvas" class="particle-canvas"></canvas>
+
+    <!-- Text Content for Particle Dissolution -->
+    <div class="content-container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1 class="dissolve-text" data-dissolve-delay="0" data-reform-delay="2000">
+                TRANSFORM
+            </h1>
+            <p class="dissolve-text" data-dissolve-delay="500" data-reform-delay="2500">
+                Into infinite possibilities
+            </p>
+        </section>
+
+        <!-- Interactive Content -->
+        <section class="content-section">
+            <div class="text-block dissolve-text" data-dissolve-delay="0" data-reform-delay="3000">
+                <h2>Break apart</h2>
+                <p>Watch as letters become particles</p>
+            </div>
+            
+            <div class="text-block dissolve-text" data-dissolve-delay="300" data-reform-delay="3300">
+                <h2>Flow freely</h2>
+                <p>Dance across the screen</p>
+            </div>
+            
+            <div class="text-block dissolve-text" data-dissolve-delay="600" data-reform-delay="3600">
+                <h2>Reform anew</h2>
+                <p>Rebuild in different places</p>
+            </div>
+        </section>
+
+        <!-- Dynamic Text Examples -->
+        <section class="examples-section">
+            <div class="example-text dissolve-text" data-dissolve-delay="0" data-reform-delay="4000">
+                PARTICLE PHYSICS
+            </div>
+            <div class="example-text dissolve-text" data-dissolve-delay="400" data-reform-delay="4400">
+                CREATIVE CODING
+            </div>
+            <div class="example-text dissolve-text" data-dissolve-delay="800" data-reform-delay="4800">
+                DIGITAL ART
+            </div>
+        </section>
+
+        <!-- Interactive Controls -->
+        <section class="controls-section">
+            <h3 class="dissolve-text" data-dissolve-delay="0" data-reform-delay="5000">
+                Interaction Controls
+            </h3>
+            <div class="control-grid">
+                <button class="control-button" id="trigger-dissolve" data-action="dissolve">
+                    Dissolve All
+                </button>
+                <button class="control-button" id="trigger-reform" data-action="reform">
+                    Reform All
+                </button>
+                <button class="control-button" id="trigger-cycle" data-action="cycle">
+                    Continuous Cycle
+                </button>
+                <button class="control-button" id="change-colors" data-action="colors">
+                    Shift Colors
+                </button>
+            </div>
+            
+            <div class="color-picker">
+                <label for="hue-slider">Background Hue:</label>
+                <input type="range" id="hue-slider" min="0" max="360" value="180" class="slider">
+                
+                <label for="particle-count">Particle Density:</label>
+                <input type="range" id="particle-count" min="100" max="1000" value="300" class="slider">
+            </div>
+        </section>
+
+        <!-- Feature Showcase -->
+        <section class="features-section">
+            <div class="feature-grid">
+                <div class="feature-card dissolve-text" data-dissolve-delay="0" data-reform-delay="6000">
+                    <h4>Physics Simulation</h4>
+                    <p>Realistic particle movement with gravity and forces</p>
+                </div>
+                
+                <div class="feature-card dissolve-text" data-dissolve-delay="200" data-reform-delay="6200">
+                    <h4>Color Dynamics</h4>
+                    <p>Scroll-responsive gradient shifts and hue rotation</p>
+                </div>
+                
+                <div class="feature-card dissolve-text" data-dissolve-delay="400" data-reform-delay="6400">
+                    <h4>Text Sampling</h4>
+                    <p>Converts typography into particle data points</p>
+                </div>
+                
+                <div class="feature-card dissolve-text" data-dissolve-delay="600" data-reform-delay="6600">
+                    <h4>Reformation AI</h4>
+                    <p>Smart particle guidance to new positions</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <section class="footer-section">
+            <div class="dissolve-text" data-dissolve-delay="0" data-reform-delay="7000">
+                Animation 10 - Where Text Becomes Art
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="background.js"></script>
+    <script src="animation.js"></script>
+    <script>
+        // Initialize animations when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize dynamic gradient background
+            const gradientBackground = new DynamicGradientBackground({
+                scrollResponseSpeed: 0.3,
+                colorShiftSpeed: 0.02,
+                waveAmplitude: 0.5,
+                autoColorShift: true
+            });
+            
+            // Initialize particle dissolve system
+            const particleDissolver = new ParticleDissolveAnimation({
+                particleDensity: 300,
+                dissolveSpeed: 1.5,
+                reformSpeed: 1.2,
+                particleLifetime: 8000,
+                gravityStrength: 0.1
+            });
+            
+            gradientBackground.init();
+            particleDissolver.init();
+            
+            console.log('Animation 10: Particle Dissolve with Color Gradient initialized');
+        });
+    </script>
+</body>
+</html>
