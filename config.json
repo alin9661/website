@@ -1,0 +1,92 @@
+{
+  "animation": {
+    "name": "Scroll-Triggered Slide Up",
+    "type": "viewport-triggered",
+    "threshold": 0.3,
+    "rootMargin": "0px 0px -100px 0px",
+    "staggerDelay": 150,
+    "animationDuration": 800,
+    "slideDistance": "60px",
+    "easing": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+    "observeOnce": true,
+    "autoStart": true
+  },
+  "background": {
+    "name": "Interactive Water Ripples",
+    "type": "canvas-ripple",
+    "sensitivity": 0.8,
+    "dampening": 0.98,
+    "rippleRadius": 3,
+    "rippleSpeed": 0.25,
+    "maxRipples": 20,
+    "autoRipples": true,
+    "autoRippleInterval": 3000,
+    "colorIntensity": 0.4,
+    "waterColors": {
+      "base": "#1e3a8a",
+      "surface": "#3b82f6",
+      "ripple": "rgba(147, 197, 253, 0.8)"
+    }
+  },
+  "content": {
+    "title": "EMERGE",
+    "subtitle": "FROM THE DEPTHS",
+    "theme": "aquatic-emergence"
+  },
+  "performance": {
+    "throttleMouseEvents": 16,
+    "throttleResizeEvents": 250,
+    "enableGPUAcceleration": true,
+    "reduceMotionSupport": true,
+    "mobileOptimizations": true,
+    "devicePixelRatioOptimization": true
+  },
+  "interactive": {
+    "mouseRipples": true,
+    "touchRipples": true,
+    "multiTouch": false,
+    "clickToCreate": true,
+    "hoverEffects": true,
+    "ripplePatterns": ["circle", "spiral", "wave"]
+  },
+  "accessibility": {
+    "respectReducedMotion": true,
+    "keyboardNavigation": true,
+    "focusIndicators": true,
+    "highContrastSupport": true,
+    "screenReaderSupport": true
+  },
+  "responsive": {
+    "mobile": {
+      "slideDistance": "40px",
+      "animationDuration": 600,
+      "maxRipples": 15,
+      "waterOpacity": 0.8
+    },
+    "tablet": {
+      "slideDistance": "50px",
+      "animationDuration": 700,
+      "maxRipples": 18,
+      "waterOpacity": 0.85
+    },
+    "desktop": {
+      "slideDistance": "60px",
+      "animationDuration": 800,
+      "maxRipples": 20,
+      "waterOpacity": 0.9
+    }
+  },
+  "metadata": {
+    "created": "2025-08-02",
+    "version": "1.0.0",
+    "description": "Each line animates when it enters the viewport with mouse/touch creating ripple distortions",
+    "tags": ["slide-up", "viewport-trigger", "water-ripples", "canvas", "intersection-observer"],
+    "technologies": ["Intersection Observer", "Viewport Triggers", "Canvas Ripples", "Mouse Tracking"],
+    "browserSupport": {
+      "chrome": "58+",
+      "firefox": "55+",
+      "safari": "12+",
+      "edge": "79+"
+    }
+  }
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animation 08: Slide Up with Water Ripple</title>
+    <link rel="stylesheet" href="animation.css">
+    <link rel="stylesheet" href="background.css">
+</head>
+<body>
+    <!-- Background Canvas for Water Ripples -->
+    <div class="background-container">
+        <canvas id="ripple-canvas" class="ripple-canvas"></canvas>
+        <div class="water-overlay"></div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="content-container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1 class="slide-up-text main-title" data-delay="0">EMERGE</h1>
+            <p class="slide-up-text subtitle" data-delay="200">FROM THE DEPTHS</p>
+        </section>
+
+        <!-- Content Lines for Scroll-Triggered Animation -->
+        <section class="content-section">
+            <div class="text-line slide-up-text" data-delay="0">
+                Like ripples across still water
+            </div>
+            <div class="text-line slide-up-text" data-delay="100">
+                Each word surfaces from silence
+            </div>
+            <div class="text-line slide-up-text" data-delay="200">
+                Breaking through the liquid veil
+            </div>
+            <div class="text-line slide-up-text" data-delay="300">
+                Of consciousness and code
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="text-line slide-up-text" data-delay="0">
+                Touch the surface
+            </div>
+            <div class="text-line slide-up-text" data-delay="150">
+                Watch the waves expand
+            </div>
+            <div class="text-line slide-up-text" data-delay="300">
+                Carrying messages
+            </div>
+            <div class="text-line slide-up-text" data-delay="450">
+                Across digital oceans
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="text-line slide-up-text" data-delay="0">
+                Every interaction
+            </div>
+            <div class="text-line slide-up-text" data-delay="120">
+                Creates endless possibilities
+            </div>
+            <div class="text-line slide-up-text" data-delay="240">
+                Flowing outward
+            </div>
+            <div class="text-line slide-up-text" data-delay="360">
+                Into infinite potential
+            </div>
+        </section>
+
+        <!-- Interactive Elements -->
+        <section class="interactive-section">
+            <div class="interaction-prompt slide-up-text" data-delay="0">
+                Click or touch anywhere to create ripples
+            </div>
+            <div class="slide-up-text feature-list" data-delay="200">
+                <div class="feature-item" data-delay="0">Viewport-triggered animations</div>
+                <div class="feature-item" data-delay="100">Interactive water physics</div>
+                <div class="feature-item" data-delay="200">Smooth slide transitions</div>
+                <div class="feature-item" data-delay="300">Real-time canvas rendering</div>
+            </div>
+        </section>
+
+        <!-- Footer Section -->
+        <section class="footer-section">
+            <div class="slide-up-text credits" data-delay="0">
+                Animation 08 - Water Ripple Interactions
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="background.js"></script>
+    <script src="animation.js"></script>
+    <script>
+        // Initialize animations when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize water ripple background
+            const waterRipple = new WaterRippleBackground({
+                sensitivity: 0.8,
+                dampening: 0.98,
+                rippleRadius: 3,
+                rippleSpeed: 0.25
+            });
+            
+            // Initialize slide-up animation
+            const slideUpAnimation = new SlideUpAnimation({
+                threshold: 0.3,
+                rootMargin: '0px 0px -100px 0px',
+                staggerDelay: 150,
+                animationDuration: 800
+            });
+            
+            waterRipple.init();
+            slideUpAnimation.init();
+            
+            console.log('Animation 08: Slide Up with Water Ripple initialized');
+        });
+    </script>
+</body>
+</html>
